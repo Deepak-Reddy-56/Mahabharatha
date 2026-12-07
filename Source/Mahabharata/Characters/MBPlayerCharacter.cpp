@@ -1,0 +1,225 @@
+// Copyright (c) Mahabharata project founder. All rights reserved.
+
+#include "Characters/MBPlayerCharacter.h"
+
+#include "Animation/AnimInstance.h"
+#include "Camera/CameraComponent.h"
+#include "Components/CapsuleComponent.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Core/MBGameUserSettings.h"
+#include "Core/MBPlaceholderSettings.h"
+#include "Core/MBPlayerController.h"
+#include "EnhancedInputComponent.h"
+#include "Engine/SkeletalMesh.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "GameFramework/SpringArmComponent.h"
+#include "InputActionValue.h"
+#include "Mahabharata.h"
+
+AMBPlayerCharacter::AMBPlayerCharacter()
+{
+	// Tick only drives the cheap camera-proximity check below.
+	PrimaryActorTick.bCanEverTick = true;
+
+	GetCapsuleComponent()->InitCapsuleSize(42.0f, 96.0f);
+
+	// The controller rotates the camera, not the body.
+	bUseControllerRotationPitch = false;
+	bUseControllerRotationYaw = false;
+	bUseControllerRotationRoll = false;
+
+	UCharacterMovementComponent* Movement = GetCharacterMovement();
+	Movement->bOrientRotationToMovement = true;
+	Movement->RotationRate = FRotator(0.0f, 600.0f, 0.0f);
+	Movement->MaxWalkSpeed = GaitSpeeds.Jog;
+	Movement->MinAnalogWalkSpeed = 20.0f;
+	Movement->MaxAcceleration = 1600.0f;
+	Movement->BrakingDecelerationWalking = 1800.0f;
+	Movement->BrakingDecelerationFalling = 1500.0f;
+	Movement->JumpZVelocity = 520.0f;
+	Movement->AirControl = 0.3f;
+
+	CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
+	CameraBoom->SetupAttachment(RootComponent);
+	CameraBoom->TargetArmLength = 350.0f;
+	CameraBoom->SocketOffset = FVector(0.0f, 40.0f, 55.0f);
+	CameraBoom->bUsePawnControlRotation = true;
+	CameraBoom->bDoCollisionTest = true;
+	CameraBoom->ProbeSize = 12.0f;
+	CameraBoom->ProbeChannel = ECC_Camera;
+	CameraBoom->bEnableCameraLag = true;
+	CameraBoom->CameraLagSpeed = 12.0f;
+
+	FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
+	FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
+	FollowCamera->bUsePawnControlRotation = false;
+
+	// Standard UE5 Mannequin alignment: feet at capsule bottom, facing +X.
+	GetMesh()->SetRelativeLocationAndRotation(FVector(0.0f, 0.0f, -96.0f), FRotator(0.0f, -90.0f, 0.0f));
+}
+
+void AMBPlayerCharacter::PostInitializeComponents()
+{
+	Super::PostInitializeComponents();
+	// Apply after Blueprint defaults are loaded so a BP subclass can tune GaitSpeeds.
+	UpdateGait();
+}
+
+void AMBPlayerCharacter::BeginPlay()
+{
+	Super::BeginPlay();
+	ApplyPlaceholderVisualsIfNeeded();
+}
+
+void AMBPlayerCharacter::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+	UpdateMeshVisibilityForCamera();
+}
+
+void AMBPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
+{
+	Super::SetupPlayerInputComponent(PlayerInputComponent);
+
+	UEnhancedInputComponent* EnhancedInput = Cast<UEnhancedInputComponent>(PlayerInputComponent);
+	AMBPlayerController* PlayerController = Cast<AMBPlayerController>(GetController());
+	if (!EnhancedInput || !PlayerController)
+	{
+		UE_LOG(LogMahabharata, Error,
+			TEXT("%s: input not bound. Needs UEnhancedInputComponent (Config/DefaultInput.ini) and AMBPlayerController."),
+			*GetName());
+		return;
+	}
+
+	const FMBInputActions& Actions = PlayerController->GetInputActions();
+
+	EnhancedInput->BindAction(Actions.Move, ETriggerEvent::Triggered, this, &ThisClass::HandleMove);
+	EnhancedInput->BindAction(Actions.Look, ETriggerEvent::Triggered, this, &ThisClass::HandleLook);
+	EnhancedInput->BindAction(Actions.Jump, ETriggerEvent::Started, this, &ACharacter::Jump);
+	EnhancedInput->BindAction(Actions.Jump, ETriggerEvent::Completed, this, &ACharacter::StopJumping);
+	EnhancedInput->BindAction(Actions.Sprint, ETriggerEvent::Started, this, &ThisClass::HandleSprintStarted);
+	EnhancedInput->BindAction(Actions.Sprint, ETriggerEvent::Completed, this, &ThisClass::HandleSprintCompleted);
+	EnhancedInput->BindAction(Actions.Sprint, ETriggerEvent::Canceled, this, &ThisClass::HandleSprintCompleted);
+	EnhancedInput->BindAction(Actions.ToggleWalk, ETriggerEvent::Started, this, &ThisClass::HandleToggleWalk);
+}
+
+void AMBPlayerCharacter::HandleMove(const FInputActionValue& Value)
+{
+	if (!Controller)
+	{
+		return;
+	}
+
+	const FVector2D Input = Value.Get<FVector2D>();
+	const FRotator YawRotation(0.0f, Controller->GetControlRotation().Yaw, 0.0f);
+	const FRotationMatrix YawMatrix(YawRotation);
+
+	// The movement component clamps the summed input to length 1, so diagonals are not faster.
+	AddMovementInput(YawMatrix.GetUnitAxis(EAxis::X), Input.Y);
+	AddMovementInput(YawMatrix.GetUnitAxis(EAxis::Y), Input.X);
+}
+
+void AMBPlayerCharacter::HandleLook(const FInputActionValue& Value)
+{
+	const FVector2D Input = Value.Get<FVector2D>();
+
+	float Sensitivity = BaseLookRate;
+	bool bInvertY = false;
+	if (const UMBGameUserSettings* Settings = UMBGameUserSettings::Get())
+	{
+		Sensitivity *= Settings->GetMouseSensitivity();
+		bInvertY = Settings->GetInvertMouseY();
+	}
+
+	// Legacy input scales are disabled (Config/DefaultInput.ini), so positive pitch input looks up
+	// and mouse-up arrives as positive Y.
+	AddControllerYawInput(Input.X * Sensitivity);
+	AddControllerPitchInput(Input.Y * Sensitivity * (bInvertY ? -1.0f : 1.0f));
+}
+
+void AMBPlayerCharacter::HandleSprintStarted()
+{
+	bSprintHeld = true;
+	UpdateGait();
+}
+
+void AMBPlayerCharacter::HandleSprintCompleted()
+{
+	bSprintHeld = false;
+	UpdateGait();
+}
+
+void AMBPlayerCharacter::HandleToggleWalk()
+{
+	bWalkToggled = !bWalkToggled;
+	UpdateGait();
+}
+
+void AMBPlayerCharacter::UpdateGait()
+{
+	if (bSprintHeld)
+	{
+		CurrentGait = EMBGait::Sprint;
+	}
+	else
+	{
+		CurrentGait = bWalkToggled ? EMBGait::Walk : EMBGait::Jog;
+	}
+
+	float Speed = GaitSpeeds.Jog;
+	switch (CurrentGait)
+	{
+	case EMBGait::Walk:   Speed = GaitSpeeds.Walk;   break;
+	case EMBGait::Jog:    Speed = GaitSpeeds.Jog;    break;
+	case EMBGait::Sprint: Speed = GaitSpeeds.Sprint; break;
+	}
+
+	GetCharacterMovement()->MaxWalkSpeed = Speed;
+}
+
+void AMBPlayerCharacter::ApplyPlaceholderVisualsIfNeeded()
+{
+	USkeletalMeshComponent* MeshComponent = GetMesh();
+	if (MeshComponent->GetSkeletalMeshAsset())
+	{
+		return; // A Blueprint subclass or level instance already chose a mesh.
+	}
+
+	const UMBPlaceholderSettings* Placeholders = GetDefault<UMBPlaceholderSettings>();
+	USkeletalMesh* Mesh = Placeholders->PlayerMesh.LoadSynchronous();
+	if (!Mesh)
+	{
+		UE_LOG(LogMahabharata, Warning,
+			TEXT("No player mesh. Add the Third Person content pack or set Project Settings > Game > Mahabharata Placeholders. Path tried: '%s'"),
+			*Placeholders->PlayerMesh.ToString());
+		return;
+	}
+
+	MeshComponent->SetSkeletalMeshAsset(Mesh);
+
+	if (UClass* AnimClass = Placeholders->PlayerAnimClass.LoadSynchronous())
+	{
+		MeshComponent->SetAnimInstanceClass(AnimClass);
+	}
+	else
+	{
+		UE_LOG(LogMahabharata, Warning, TEXT("Placeholder anim class not found at '%s'; character will T-pose."),
+			*Placeholders->PlayerAnimClass.ToString());
+	}
+}
+
+void AMBPlayerCharacter::UpdateMeshVisibilityForCamera()
+{
+	if (!IsLocallyControlled() || !FollowCamera)
+	{
+		return;
+	}
+
+	const float DistanceSq = FVector::DistSquared(FollowCamera->GetComponentLocation(), GetActorLocation());
+	const bool bShouldHide = DistanceSq < FMath::Square(HideMeshCameraDistance);
+	if (bShouldHide != bMeshHiddenForCamera)
+	{
+		bMeshHiddenForCamera = bShouldHide;
+		GetMesh()->SetOwnerNoSee(bShouldHide);
+	}
+}

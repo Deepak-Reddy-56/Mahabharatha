@@ -1,0 +1,37 @@
+# Unreal generated folders (spec section 7: never commit)
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+Plugins/*/Binaries/
+Plugins/*/Intermediate/
+
+# IDE / solution files (regenerate with "Generate Visual Studio project files")
+.vs/
+.vscode/
+.idea/
+*.sln
+*.slnx
+*.suo
+*.sdf
+*.VC.db
+*.VC.opendb
+*.opensdf
+*.vcxproj*
+
+# Packaged builds
+Packaged/
+*.pak
+
+# Raw art sources stay OFF Git (Docs/DECISIONS.md D-009). Keep them on an external drive.
+RawSources/
+*.blend1
+*.blend2
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+Thumbs.db
+.DS_Store
