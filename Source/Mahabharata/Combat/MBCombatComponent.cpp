@@ -2,103 +2,285 @@
 #include "Combat/MBCombatComponent.h"
 #include "Combat/MBCombatSettings.h"
 #include "Combat/MBVitalsComponent.h"
+#include "Animation/AnimInstance.h"
+#include "Animation/AnimMontage.h"
+#include "Components/SkeletalMeshComponent.h"
 #include "Engine/World.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
-#include "GameFramework/Actor.h"
 #include "CollisionQueryParams.h"
 #include "Engine/OverlapResult.h"
 
 UMBCombatComponent::UMBCombatComponent()
 {
     PrimaryComponentTick.bCanEverTick = true;
+    PrimaryComponentTick.TickGroup = TG_PostPhysics;
 }
+
 void UMBCombatComponent::BeginPlay()
 {
     Super::BeginPlay();
     Vitals = GetOwner()->FindComponentByClass<UMBVitalsComponent>();
+    const auto* S = GetDefault<UMBCombatSettings>();
+    if (!LightMontage) LightMontage = S->LightAttackAnimation.LoadSynchronous();
+    if (!HeavyMontage) HeavyMontage = S->HeavyAttackAnimation.LoadSynchronous();
+    if (!BlockMontage) BlockMontage = S->BlockAnimation.LoadSynchronous();
+    if (!DodgeMontage) DodgeMontage = S->DodgeAnimation.LoadSynchronous();
+    HitReactionMontage = S->HitReactionAnimation.LoadSynchronous();
+    DeathMontage = S->DeathAnimation.LoadSynchronous();
 }
+
+void UMBCombatComponent::SetFeedback(const TCHAR* Message)
+{
+    ActionFeedback = FText::FromString(Message);
+    FeedbackRemaining = 1.3f;
+}
+
+bool UMBCombatComponent::HasAnimation(UAnimMontage* Montage) const
+{
+    const ACharacter* Character = Cast<ACharacter>(GetOwner());
+    return Montage && Character && Character->GetMesh() && Character->GetMesh()->GetAnimInstance();
+}
+
+bool UMBCombatComponent::PlayActionMontage(UAnimMontage* Montage, bool bLoop)
+{
+    if (!HasAnimation(Montage)) return false;
+    ACharacter* Character = CastChecked<ACharacter>(GetOwner());
+    UAnimInstance* Anim = Character->GetMesh()->GetAnimInstance();
+    if (Anim->Montage_Play(Montage) <= 0.f) return false;
+    PlayingMontage = Montage;
+    if (bLoop)
+    {
+        // The authored guard montage must contain a named Hold section.
+        Anim->Montage_SetNextSection(FName(TEXT("Hold")), FName(TEXT("Hold")), Montage);
+    }
+    return true;
+}
+
+bool UMBCombatComponent::IsActionMontagePlaying() const
+{
+    const ACharacter* Character = Cast<ACharacter>(GetOwner());
+    const UAnimInstance* Anim = Character && Character->GetMesh() ? Character->GetMesh()->GetAnimInstance() : nullptr;
+    return PlayingMontage && Anim && Anim->Montage_IsPlaying(PlayingMontage);
+}
+
+void UMBCombatComponent::StopActionMontage()
+{
+    ACharacter* Character = Cast<ACharacter>(GetOwner());
+    if (PlayingMontage && Character && Character->GetMesh())
+        if (UAnimInstance* Anim = Character->GetMesh()->GetAnimInstance())
+            Anim->Montage_Stop(0.12f, PlayingMontage);
+    PlayingMontage = nullptr;
+}
+
+void UMBCombatComponent::ClearPaidAttack()
+{
+    bAttackPaid = false;
+    bHitWindowOpen = false;
+    bHasSampledHand = false;
+    CommittedDamage = 0.f;
+    HitActors.Reset();
+}
+
 void UMBCombatComponent::Enter(EMBCombatState Next, float Duration)
 {
     State = Next;
     Remaining = Duration;
 }
+
+void UMBCombatComponent::CancelAction()
+{
+    ClearPaidAttack();
+    bQueuedLight = false;
+    ComboIndex = 0;
+    StopActionMontage();
+    Enter(EMBCombatState::Idle);
+}
+
 bool UMBCombatComponent::Attack(bool bHeavyAttack)
 {
     if (!Vitals || Vitals->IsDead()) return false;
+    const auto* S = GetDefault<UMBCombatSettings>();
+    const float Cost = bHeavyAttack ? S->HeavyCost : S->LightCost;
+    if (!Vitals->CanSpendStamina(Cost))
+    {
+        SetFeedback(TEXT("Not enough stamina"));
+        return false;
+    }
     if (State == EMBCombatState::Recovery && !bHeavyAttack && !bHeavy)
     {
         bQueuedLight = true;
-        return true;
+        return true; // Recheck and pay at actual commitment, never at buffer time.
     }
     if (State != EMBCombatState::Idle) return false;
     const ACharacter* Character = Cast<ACharacter>(GetOwner());
-    if (Character && !Character->GetCharacterMovement()->IsMovingOnGround()) return false;
-    const auto* S = GetDefault<UMBCombatSettings>();
-    if (!Vitals->SpendStamina(bHeavyAttack ? S->HeavyCost : S->LightCost)) return false;
+    if (!Character || !Character->GetCharacterMovement()->IsMovingOnGround()) return false;
+    UAnimMontage* Montage = bHeavyAttack ? HeavyMontage.Get() : LightMontage.Get();
+    if (!PlayActionMontage(Montage) && !S->bAllowUnanimatedPrototype)
+    {
+        SetFeedback(TEXT("Attack animation not configured"));
+        return false;
+    }
+    if (!Vitals->SpendStamina(Cost))
+    {
+        StopActionMontage();
+        return false;
+    }
+    ClearPaidAttack();
+    bAttackPaid = true;
     bHeavy = bHeavyAttack;
-    HitActors.Reset();
+    CommittedDamage = FMath::Max(0.f, bHeavy ? S->HeavyDamage : S->LightDamage);
     Enter(EMBCombatState::Windup, FMath::Max(0.05f, bHeavy ? S->HeavyWindup : S->LightWindup));
     return true;
 }
+
+void UMBCombatComponent::OpenHitWindow(const UAnimMontage* Montage)
+{
+    if (!bAttackPaid || !Montage || Montage != PlayingMontage.Get() ||
+        !Vitals || Vitals->IsDead() || State != EMBCombatState::Windup) return;
+    bHitWindowOpen = true;
+    bHasSampledHand = false;
+    Enter(EMBCombatState::Active);
+}
+
+void UMBCombatComponent::CloseHitWindow(const UAnimMontage* Montage)
+{
+    if (!Montage || Montage != PlayingMontage.Get() || !bAttackPaid || State != EMBCombatState::Active) return;
+    bHitWindowOpen = false;
+    bHasSampledHand = false;
+    Enter(EMBCombatState::Recovery);
+}
+
 void UMBCombatComponent::SetBlocking(bool bHeld)
 {
     bBlockHeld = bHeld;
     if (!Vitals || Vitals->IsDead()) return;
-    if (bHeld && State == EMBCombatState::Idle) Enter(EMBCombatState::Blocking);
-    if (!bHeld && State == EMBCombatState::Blocking) Enter(EMBCombatState::Idle);
+    if (!bHeld && State == EMBCombatState::Blocking)
+    {
+        CancelAction();
+        return;
+    }
+    if (!bHeld || State != EMBCombatState::Idle) return;
+    const auto* S = GetDefault<UMBCombatSettings>();
+    if (!Vitals->CanSpendStamina(S->BlockCost))
+    {
+        SetFeedback(TEXT("Not enough stamina to guard"));
+        return;
+    }
+    const ACharacter* Character = Cast<ACharacter>(GetOwner());
+    if (!Character || !Character->GetCharacterMovement()->IsMovingOnGround()) return;
+    if (!PlayActionMontage(BlockMontage, true) && !S->bAllowUnanimatedPrototype)
+    {
+        SetFeedback(TEXT("Guard animation not configured"));
+        return;
+    }
+    Enter(EMBCombatState::Blocking);
 }
+
 bool UMBCombatComponent::Dodge()
 {
     if (!Vitals || Vitals->IsDead() || (State != EMBCombatState::Idle && State != EMBCombatState::Blocking)) return false;
     ACharacter* Character = Cast<ACharacter>(GetOwner());
     if (!Character || !Character->GetCharacterMovement()->IsMovingOnGround()) return false;
     const auto* S = GetDefault<UMBCombatSettings>();
-    if (!Vitals->SpendStamina(S->DodgeCost)) return false;
+    if (!Vitals->CanSpendStamina(S->DodgeCost))
+    {
+        SetFeedback(TEXT("Not enough stamina"));
+        return false;
+    }
+    if (!HasAnimation(DodgeMontage) && !S->bAllowUnanimatedPrototype)
+    {
+        SetFeedback(TEXT("Dodge animation not configured"));
+        return false;
+    }
+    if (State == EMBCombatState::Blocking) CancelAction();
+    if (!PlayActionMontage(DodgeMontage) && !S->bAllowUnanimatedPrototype)
+    {
+        SetFeedback(TEXT("Dodge animation could not play"));
+        return false;
+    }
+    if (!Vitals->SpendStamina(S->DodgeCost)) { CancelAction(); return false; }
     FVector Direction = Character->GetLastMovementInputVector().GetSafeNormal2D();
     if (Direction.IsNearlyZero()) Direction = Character->GetActorForwardVector();
-    // Prototype dash, not a finished root-motion roll.
+    Character->SetActorRotation(Direction.Rotation());
+    // In-place roll with collision-aware CharacterMovement impulse; use no root-motion translation.
     Character->GetCharacterMovement()->Velocity = Direction * FMath::Max(0.f, S->DodgeSpeed);
     Enter(EMBCombatState::Dodging, FMath::Max(0.1f, S->DodgeSeconds));
     return true;
 }
+
 bool UMBCombatComponent::IsFrontal(const FVector& Forward, const FVector& TowardAttacker, float HalfAngle)
 {
     const FVector A = Forward.GetSafeNormal2D(), B = TowardAttacker.GetSafeNormal2D();
     return !A.IsNearlyZero() && !B.IsNearlyZero() &&
         FVector::DotProduct(A, B) >= FMath::Cos(FMath::DegreesToRadians(FMath::Clamp(HalfAngle, 0.f, 180.f)));
 }
+
 float UMBCombatComponent::ReceiveHit(float Damage, const AActor* Source)
 {
     if (!Vitals || Vitals->IsDead() || !FMath::IsFinite(Damage) || Damage <= 0.f) return 0.f;
     const auto* S = GetDefault<UMBCombatSettings>();
-    if (State == EMBCombatState::Blocking && Source &&
+    const bool bGuarded = State == EMBCombatState::Blocking && Source &&
         IsFrontal(GetOwner()->GetActorForwardVector(), Source->GetActorLocation() - GetOwner()->GetActorLocation(), S->BlockHalfAngle) &&
-        Vitals->SpendStamina(S->BlockCost))
-        Damage *= FMath::Clamp(S->BlockDamageFraction, 0.f, 1.f);
+        Vitals->SpendStamina(S->BlockCost);
+    if (bGuarded) Damage *= FMath::Clamp(S->BlockDamageFraction, 0.f, 1.f);
     const float Applied = Vitals->ApplyDamage(Damage);
     if (Vitals->IsDead())
     {
-        bQueuedLight = false;
-        HitActors.Reset();
+        CancelAction();
         Enter(EMBCombatState::Dead);
         if (ACharacter* Character = Cast<ACharacter>(GetOwner())) Character->GetCharacterMovement()->DisableMovement();
+        PlayActionMontage(DeathMontage);
+    }
+    else if (Applied > 0.f && !bGuarded)
+    {
+        CancelAction();
+        if (PlayActionMontage(HitReactionMontage)) Enter(EMBCombatState::Recovery);
     }
     return Applied;
 }
+
 void UMBCombatComponent::SweepTargets()
 {
-    // Temporary forward contact volume until the actual sword and montage notifies are wired.
-    AActor* Owner = GetOwner();
-    if (!Owner || !GetWorld()) return;
+    // Paid action + active authored notify + live montage are mandatory in normal play.
+    if (!bAttackPaid || !bHitWindowOpen || State != EMBCombatState::Active || !Vitals || Vitals->IsDead()) return;
+    ACharacter* Owner = Cast<ACharacter>(GetOwner());
+    if (!Owner || !GetWorld() || !Owner->GetMesh()) return;
     const auto* S = GetDefault<UMBCombatSettings>();
+    if (PlayingMontage && !IsActionMontagePlaying()) return;
+    if (!PlayingMontage && !S->bAllowUnanimatedPrototype) return;
+    USkeletalMeshComponent* Mesh = Owner->GetMesh();
     const FVector Origin = Owner->GetActorLocation();
-    const float Reach = FMath::Max(20.f, S->Reach);
-    TArray<FOverlapResult> Hits;
-    FCollisionQueryParams Query(SCENE_QUERY_STAT(MBCombatPrototype), false, Owner);
+    FCollisionQueryParams Query(SCENE_QUERY_STAT(MBCombatContact), false, Owner);
     FCollisionObjectQueryParams Objects(FCollisionObjectQueryParams::AllObjects);
-    GetWorld()->OverlapMultiByObjectType(Hits, Origin + Owner->GetActorForwardVector() * Reach * 0.5f,
-        FQuat::Identity, Objects, FCollisionShape::MakeSphere(Reach * 0.5f), Query);
+    TArray<FOverlapResult> Hits;
+    auto Contact = [&](const FVector& Point)
+    {
+        TArray<FOverlapResult> Sample;
+        GetWorld()->OverlapMultiByObjectType(Sample, Point, FQuat::Identity, Objects, FCollisionShape::MakeSphere(15.f), Query);
+        Hits.Append(Sample);
+    };
+    if (PlayingMontage)
+    {
+        if (!Mesh->DoesSocketExist(TEXT("hand_r")) || !Mesh->DoesSocketExist(TEXT("hand_l"))) return;
+        const FVector Right = Mesh->GetSocketLocation(TEXT("hand_r"));
+        const FVector Left = Mesh->GetSocketLocation(TEXT("hand_l"));
+        // Sample between poses to reduce tunnelling at low frame rates.
+        const auto SampleHand = [&](const FVector& From, const FVector& To)
+        {
+            const int32 Steps = FMath::Clamp(FMath::CeilToInt(FVector::Distance(From, To) / 10.0), 1, 16);
+            for (int32 I = 0; I <= Steps; ++I) Contact(FMath::Lerp(From, To, float(I)/Steps));
+        };
+        SampleHand(bHasSampledHand ? PreviousRightHand : Right, Right);
+        SampleHand(bHasSampledHand ? PreviousLeftHand : Left, Left);
+        PreviousRightHand = Right;
+        PreviousLeftHand = Left;
+        bHasSampledHand = true;
+    }
+    else
+    {
+        Contact(Origin + Owner->GetActorForwardVector() * FMath::Max(20.f, S->Reach));
+    }
     for (const FOverlapResult& Hit : Hits)
     {
         AActor* Target = Hit.GetActor();
@@ -109,16 +291,18 @@ void UMBCombatComponent::SweepTargets()
         if (GetWorld()->LineTraceSingleByChannel(Obstruction, Origin, Target->GetActorLocation(), ECC_Visibility, Query)
             && Obstruction.GetActor() != Target) continue;
         HitActors.Add(TWeakObjectPtr<AActor>(Target));
-        const float Damage = bHeavy ? S->HeavyDamage : S->LightDamage;
         if (UMBCombatComponent* Defense = Target->FindComponentByClass<UMBCombatComponent>())
-            Defense->ReceiveHit(Damage, Owner);
-        else TargetVitals->ApplyDamage(Damage);
+            Defense->ReceiveHit(CommittedDamage, Owner);
+        else TargetVitals->ApplyDamage(CommittedDamage);
     }
 }
+
 void UMBCombatComponent::FinishAction()
 {
     const bool bChain = bQueuedLight;
     bQueuedLight = false;
+    ClearPaidAttack();
+    StopActionMontage();
     Enter(EMBCombatState::Idle);
     if (bChain)
     {
@@ -128,40 +312,65 @@ void UMBCombatComponent::FinishAction()
     ComboIndex = 0;
     if (bBlockHeld) SetBlocking(true);
 }
+
 void UMBCombatComponent::TickComponent(float Dt, ELevelTick TickType, FActorComponentTickFunction* Function)
 {
     Super::TickComponent(Dt, TickType, Function);
+    FeedbackRemaining = FMath::Max(0.f, FeedbackRemaining - Dt);
+    if (FeedbackRemaining <= 0.f) ActionFeedback = FText::GetEmpty();
     if (!Vitals || Vitals->IsDead())
     {
         if (State != EMBCombatState::Dead)
         {
-            bQueuedLight = false;
-            HitActors.Reset();
+            CancelAction();
             Enter(EMBCombatState::Dead);
             if (ACharacter* Character = Cast<ACharacter>(GetOwner())) Character->GetCharacterMovement()->DisableMovement();
+            PlayActionMontage(DeathMontage);
         }
         return;
     }
     if (State == EMBCombatState::Idle || State == EMBCombatState::Blocking) Vitals->Recover(Dt);
+    if (State == EMBCombatState::Idle) return;
     const auto* S = GetDefault<UMBCombatSettings>();
-    if (State == EMBCombatState::Idle || State == EMBCombatState::Blocking) return;
-    // Never sample an expired hit window after a long frame.
+    if (State == EMBCombatState::Blocking)
+    {
+        if ((PlayingMontage && !IsActionMontagePlaying()) || !Vitals->CanSpendStamina(S->BlockCost))
+            CancelAction();
+        return;
+    }
+    if (PlayingMontage)
+    {
+        if (!IsActionMontagePlaying())
+        {
+            // Only a completed recovery may consume buffered input.
+            if (State == EMBCombatState::Recovery || State == EMBCombatState::Dodging) FinishAction();
+            else CancelAction();
+            return;
+        }
+        if (State == EMBCombatState::Active) SweepTargets();
+        return;
+    }
+    if (!S->bAllowUnanimatedPrototype) { CancelAction(); return; }
+    // Explicit debug fallback only; still requires paid attack authorization.
     if (State == EMBCombatState::Active && Remaining > 0.f) SweepTargets();
     Remaining -= Dt;
     if (Remaining > 0.f) return;
     switch (State)
     {
         case EMBCombatState::Windup:
+            if (!bAttackPaid) { CancelAction(); break; }
+            bHitWindowOpen = true;
             Enter(EMBCombatState::Active, FMath::Max(0.05f, S->ActiveSeconds));
             SweepTargets();
             break;
         case EMBCombatState::Active:
+            bHitWindowOpen = false;
             Enter(EMBCombatState::Recovery, FMath::Max(0.05f, bHeavy ? S->HeavyRecovery : S->LightRecovery));
             break;
         case EMBCombatState::Recovery:
         case EMBCombatState::Dodging:
             FinishAction();
             break;
-        default: break;
+        default: CancelAction(); break;
     }
 }
