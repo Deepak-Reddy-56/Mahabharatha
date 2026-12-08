@@ -4,6 +4,8 @@
 
 ## Milestone A playtest record
 
+Founder subsequently reported that the grounded-jump packaged revision feels realistic and explicitly requested progression to combat. Jump feel accepted by founder; detailed PIE checks, current automation report and interactive profiling are still unverified. Start Milestone B source prototype on a separate branch without marking those checks passed.
+
 On 2026-12-08, the founder reported that the revised jump still felt floaty, too high and weightless on landing. The grounded-jump branch proposes 340 cm/s takeoff velocity, gravity scale 1.50, air control 0.15 and unchanged falling braking. At 980 cm/s² world gravity, ideal continuous-motion height is 39.3 cm and airtime 0.463 s. These are estimates, not measured results. A short impact-dependent camera dip and Blueprint-readable landing compression were added; no animation asset has been changed.
 
 New checks (Planned, not executed): verify standing, jogging and sprinting jumps on flat ground; measure height (target 35–45 cm, route tolerance 30–50 cm), airtime, horizontal momentum and landing compression with `Tests/probe_jump_pie.py`; check camera recovery and no input lock, including repeated jumps and wall/tunnel camera collision. Preview Manny's actual landing pose and inspect available landing clips locally; a skeletal animation change is still pending. Run `Mahabharata.MilestoneA.Movement.LandingFeedback` in the editor and `Mahabharata.MilestoneA.Movement.CourtyardRoute` in a possessed game on the development map. The latter is a ClientContext test, not a headless editor-only test. Do not mark Milestone A complete until the founder accepts the revised build and remaining checks are recorded.
@@ -52,6 +54,19 @@ In PIE, open the console (`), run `showdebug enhancedinput`, press the keys and 
 | ID | Steps | Record | Status |
 |---|---|---|---|
 | A-PERF-1 | `stat fps`, `stat unit` in `L_Dev_Movement`, 60 s run-around | Avg FPS, Game/Draw/GPU ms (into PERFORMANCE.md) | Blocked ? run-around pending. Stationary capture recorded. |
+
+## Milestone B prototype checks (planned, not executed)
+- Launch the packaged build with -MBCombatTraining. Two cube dummies should spawn in the existing movement map.
+- Face a dummy at close range and press LMB; health should fall by 25 once per attack, not once per frame.
+- Press E for a heavy attack; expected damage 45 and stamina cost 24.
+- Light attack costs 12 stamina; one light input during recovery queues the next attack.
+- Attack outside range or behind a wall should not damage a dummy.
+- Right mouse button holds guard; release and canceled input return to idle. Directional mitigation is unit-tested separately; the dummy does not attack.
+- Left Alt applies a prototype movement impulse and spends 20 stamina. Dodge animation and invulnerability are not implemented.
+- Stamina must not go below zero and regenerates after the configured delay when idle or guarding.
+- Dummy resets after three seconds at zero health. Movement, jump and camera regressions must be rechecked.
+- Run Mahabharata.MilestoneB.Vitals and Mahabharata.MilestoneB.GuardAngle in the editor.
+- Animation-driven hit windows, blade sweeps, visible sword, sound, hit reactions, guard/dodge poses, death animations and enemy-driven defense tests remain pending.
 
 ## Later milestones (summary from spec)
 B: attack timing, duplicate-damage prevention, block and stamina. C: arrow collision, AI navigation, unreachable targets. D: enemy death, encounter progression, checkpoint recovery, pause and restart. E: asset licensing completeness. G: packaged stability, full performance pass.
