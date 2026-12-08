@@ -162,7 +162,7 @@ void AMBPlayerCharacter::HandleDodge() { Combat->Dodge(); }
 
 void AMBPlayerCharacter::HandleMove(const FInputActionValue& Value)
 {
-	if (!Controller || Vitals->IsDead())
+	if (!Controller || Vitals->IsDead() || Combat->GetState() == EMBCombatState::Dodging)
 	{
 		return;
 	}
