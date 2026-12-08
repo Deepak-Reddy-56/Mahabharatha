@@ -74,6 +74,11 @@ FMBInputActions MBDefaultInput::Build(UObject* Outer, const UMBInputSettings& Se
 	Result.Sprint = MakeAction(Outer, TEXT("IA_Sprint"), EInputActionValueType::Boolean);
 	Result.ToggleWalk = MakeAction(Outer, TEXT("IA_ToggleWalk"), EInputActionValueType::Boolean);
 
+	Result.LightAttack = MakeAction(Outer, TEXT("IA_LightAttack"), EInputActionValueType::Boolean);
+	Result.HeavyAttack = MakeAction(Outer, TEXT("IA_HeavyAttack"), EInputActionValueType::Boolean);
+	Result.Block = MakeAction(Outer, TEXT("IA_Block"), EInputActionValueType::Boolean);
+	Result.Dodge = MakeAction(Outer, TEXT("IA_Dodge"), EInputActionValueType::Boolean);
+
 	UInputMappingContext* Context = Result.MappingContext;
 	MapMoveKeys(Context, Result.Move, Settings.MoveForwardKeys, EMoveDirection::Forward);
 	MapMoveKeys(Context, Result.Move, Settings.MoveBackwardKeys, EMoveDirection::Backward);
@@ -93,6 +98,11 @@ FMBInputActions MBDefaultInput::Build(UObject* Outer, const UMBInputSettings& Se
 	MapSimpleKeys(Context, Result.Jump, Settings.JumpKeys);
 	MapSimpleKeys(Context, Result.Sprint, Settings.SprintKeys);
 	MapSimpleKeys(Context, Result.ToggleWalk, Settings.ToggleWalkKeys);
+
+	MapSimpleKeys(Context, Result.LightAttack, Settings.LightAttackKeys);
+	MapSimpleKeys(Context, Result.HeavyAttack, Settings.HeavyAttackKeys);
+	MapSimpleKeys(Context, Result.Block, Settings.BlockKeys);
+	MapSimpleKeys(Context, Result.Dodge, Settings.DodgeKeys);
 
 	return Result;
 }
