@@ -19,7 +19,7 @@
 
 AMBPlayerCharacter::AMBPlayerCharacter()
 {
-	// Tick only drives the cheap camera-proximity check below.
+	// Tick drives camera proximity and a short visual landing response.
 	PrimaryActorTick.bCanEverTick = true;
 
 	GetCapsuleComponent()->InitCapsuleSize(42.0f, 96.0f);
@@ -37,6 +37,7 @@ AMBPlayerCharacter::AMBPlayerCharacter()
 	Movement->MaxAcceleration = 1600.0f;
 	Movement->BrakingDecelerationWalking = 1800.0f;
 	JumpMaxCount = 1;
+	JumpMaxHoldTime = 0.0f;
 
 	CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
 	CameraBoom->SetupAttachment(RootComponent);
@@ -67,6 +68,9 @@ void AMBPlayerCharacter::PostInitializeComponents()
 	Movement->AirControl = FMath::Clamp(Settings->AirControl, 0.0f, 1.0f);
 	Movement->BrakingDecelerationFalling = FMath::Max(0.0f, Settings->BrakingDecelerationFalling);
 
+	LandingCameraDip = FMath::Clamp(Settings->LandingCameraDip, 0.0f, 6.0f);
+	LandingRecoverySeconds = FMath::Clamp(Settings->LandingRecoverySeconds, 0.1f, 0.5f);
+
 	// Apply after Blueprint defaults are loaded so a BP subclass can tune GaitSpeeds.
 	UpdateGait();
 }
@@ -80,7 +84,37 @@ void AMBPlayerCharacter::BeginPlay()
 void AMBPlayerCharacter::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+	UpdateLandingFeedback(DeltaSeconds);
 	UpdateMeshVisibilityForCamera();
+}
+
+void AMBPlayerCharacter::Landed(const FHitResult& Hit)
+{
+	// Landed is called before CharacterMovement clears the falling velocity.
+	LandingImpact = UMBMovementSettings::ImpactStrength(-GetVelocity().Z);
+	LandingElapsed = 0.0f;
+	LandingCompression = 0.0f;
+	Super::Landed(Hit);
+}
+
+void AMBPlayerCharacter::UpdateLandingFeedback(float DeltaSeconds)
+{
+	if (LandingImpact <= 0.0f && AppliedLandingCameraDip == 0.0f)
+	{
+		return;
+	}
+
+	LandingElapsed = FMath::Min(LandingElapsed + DeltaSeconds, LandingRecoverySeconds);
+	LandingCompression = LandingImpact * UMBMovementSettings::LandingPulse(LandingElapsed / LandingRecoverySeconds);
+	const float NewDip = IsLocallyControlled() ? LandingCameraDip * LandingCompression : 0.0f;
+	// Modify the spring-arm socket offset, not the camera transform, to preserve collision tracing.
+	CameraBoom->SocketOffset.Z += AppliedLandingCameraDip - NewDip;
+	AppliedLandingCameraDip = NewDip;
+	if (LandingElapsed >= LandingRecoverySeconds)
+	{
+		LandingImpact = 0.0f;
+		LandingCompression = 0.0f;
+	}
 }
 
 void AMBPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)

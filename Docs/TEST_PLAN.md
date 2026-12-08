@@ -4,6 +4,11 @@
 
 ## Milestone A playtest record
 
+On 2026-12-08, the founder reported that the revised jump still felt floaty, too high and weightless on landing. The grounded-jump branch proposes 340 cm/s takeoff velocity, gravity scale 1.50, air control 0.15 and unchanged falling braking. At 980 cm/s² world gravity, ideal continuous-motion height is 39.3 cm and airtime 0.463 s. These are estimates, not measured results. A short impact-dependent camera dip and Blueprint-readable landing compression were added; no animation asset has been changed.
+
+New checks (Planned, not executed): verify standing, jogging and sprinting jumps on flat ground; measure height (target 35–45 cm, route tolerance 30–50 cm), airtime, horizontal momentum and landing compression with `Tests/probe_jump_pie.py`; check camera recovery and no input lock, including repeated jumps and wall/tunnel camera collision. Preview Manny's actual landing pose and inspect available landing clips locally; a skeletal animation change is still pending. Run `Mahabharata.MilestoneA.Movement.LandingFeedback` in the editor and `Mahabharata.MilestoneA.Movement.CourtyardRoute` in a possessed game on the development map. The latter is a ClientContext test, not a headless editor-only test. Do not mark Milestone A complete until the founder accepts the revised build and remaining checks are recorded.
+
+
 On 2026-12-07 the founder reported 12 passes on the original Win64 Development package in `Packaged/MilestoneA/Windows`. The report covers launch, visible character, WASD, mouse camera rotation, walk, jog, sprint, jump, wall collision, camera obstacle handling, generally natural animation and clean exit. The founder accepted the greybox and Manny for this stage and flagged the jump as unrealistic. The report supplied no editor observations or frame timings.
 
 The detailed checklist below includes additional conditions such as the precise pitch limits, ramp angles, mouse recapture and sensitivity persistence. The founder's report applies to the original package. The jump revision has a separate executable and acceptance record.
