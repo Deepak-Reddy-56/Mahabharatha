@@ -19,9 +19,13 @@ float UMBVitalsComponent::ApplyDamage(float Amount)
     Health = FMath::Max(0.f, Health - Amount);
     return Before - Health;
 }
+bool UMBVitalsComponent::CanSpendStamina(float Amount) const
+{
+    return FMath::IsFinite(Amount) && Amount >= 0.f && !IsDead() && Amount <= Stamina;
+}
 bool UMBVitalsComponent::SpendStamina(float Amount)
 {
-    if (!FMath::IsFinite(Amount) || Amount < 0.f || IsDead() || Amount > Stamina) return false;
+    if (!CanSpendStamina(Amount)) return false;
     Stamina -= Amount;
     if (Amount > 0.f) RegenWait = FMath::Max(0.f, RegenDelay);
     return true;
