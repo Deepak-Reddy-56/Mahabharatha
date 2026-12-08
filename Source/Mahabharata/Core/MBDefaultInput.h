@@ -38,9 +38,21 @@ struct MAHABHARATA_API FMBInputActions
 	UPROPERTY(Transient)
 	TObjectPtr<UInputAction> ToggleWalk = nullptr;
 
+	UPROPERTY(Transient)
+	TObjectPtr<UInputAction> LightAttack = nullptr;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UInputAction> HeavyAttack = nullptr;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UInputAction> Block = nullptr;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UInputAction> Dodge = nullptr;
+
 	bool IsValid() const
 	{
-		return MappingContext && Move && Look && Jump && Sprint && ToggleWalk;
+		return MappingContext && Move && Look && Jump && Sprint && ToggleWalk && LightAttack && HeavyAttack && Block && Dodge;
 	}
 };
 
