@@ -54,6 +54,11 @@ public:
 
 	virtual void Tick(float DeltaSeconds) override;
 	virtual void PostInitializeComponents() override;
+	virtual void Landed(const FHitResult& Hit) override;
+
+	/** Normalized visual landing pulse, available to an animation Blueprint. */
+	UFUNCTION(BlueprintPure, Category = "Mahabharata|Movement")
+	float GetLandingCompression() const { return LandingCompression; }
 
 	UFUNCTION(BlueprintPure, Category = "Mahabharata|Movement")
 	EMBGait GetGait() const { return CurrentGait; }
@@ -96,6 +101,14 @@ private:
 	void ApplyPlaceholderVisualsIfNeeded();
 
 	void UpdateMeshVisibilityForCamera();
+	void UpdateLandingFeedback(float DeltaSeconds);
+
+	float LandingImpact = 0.0f;
+	float LandingElapsed = 0.0f;
+	float LandingCompression = 0.0f;
+	float AppliedLandingCameraDip = 0.0f;
+	float LandingCameraDip = 4.0f;
+	float LandingRecoverySeconds = 0.22f;
 
 	EMBGait CurrentGait = EMBGait::Jog;
 	bool bSprintHeld = false;
