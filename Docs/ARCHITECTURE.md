@@ -49,6 +49,10 @@ UMBInputSettings (ini) ──Build()──▶ FMBInputActions (owned by AMBPlaye
 ### Camera collision
 `USpringArmComponent` sweeps a 12 cm sphere on the **Camera** trace channel from the pivot to the desired camera position, and shortens the arm on hit. Geometry that should not block the camera (foliage, banners, small debris) must set *Camera* collision to *Ignore* — this goes in the asset import checklist for Milestone E.
 
+## Milestone B initial prototype (source only, compilation pending)
+
+UMBVitalsComponent owns health, stamina and recovery; UMBCombatComponent owns provisional timed combat states and one-hit-per-target tracking. UMBCombatSettings exposes initial balance values. AMBTrainingDummy provides an opt-in damageable cube target, and AMBCombatHUD draws a minimal Canvas HUD without a new UI module. Native Enhanced Input now exposes four combat actions. The current forward overlap volume and timed states are temporary: replace with montage notify windows and blade sweeps when actual sword and animations are integrated. The combined vitals component avoids extra components for this first pass; split only if requirements justify it.
+
 ## Planned (not yet implemented)
 - **B — Combat core:** `IMBDamageable` interface; `UMBCombatComponent` with light/heavy attacks; `UAnimNotifyState_MBHitWindow` opens a hit window and keeps a per-swing `TSet` of actors already hit (no duplicate damage); `UMBHealthComponent`, `UMBStaminaComponent`; `UMBAttackData` / `UMBWeaponData` data assets; directional block and dodge.
 - **C — First enemy + target lock:** `AMBEnemyCharacter`; `AMBAIController` with AIPerception (sight, damage); Behavior Tree + Blackboard; target lock switches the player to strafe mode and drives the camera toward the target.
