@@ -49,6 +49,18 @@ public:
 	UPROPERTY(Config, EditAnywhere, Category = "Movement")
 	TArray<FKey> ToggleWalkKeys;
 
+	UPROPERTY(Config, EditAnywhere, Category = "Combat")
+	TArray<FKey> LightAttackKeys;
+
+	UPROPERTY(Config, EditAnywhere, Category = "Combat")
+	TArray<FKey> HeavyAttackKeys;
+
+	UPROPERTY(Config, EditAnywhere, Category = "Combat")
+	TArray<FKey> BlockKeys;
+
+	UPROPERTY(Config, EditAnywhere, Category = "Combat")
+	TArray<FKey> DodgeKeys;
+
 	/** 2D look input. Must be a 2D axis key such as Mouse XY 2D-Axis. */
 	UPROPERTY(Config, EditAnywhere, Category = "Camera")
 	FKey LookKey;
