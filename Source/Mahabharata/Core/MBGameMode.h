@@ -18,4 +18,5 @@ class MAHABHARATA_API AMBGameMode : public AGameModeBase
 
 public:
 	AMBGameMode();
+	virtual void BeginPlay() override;
 };
