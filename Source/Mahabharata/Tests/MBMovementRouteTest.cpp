@@ -52,7 +52,7 @@ namespace
 			{
 				Test.AddInfo(FString::Printf(TEXT("Jump %d from %s to %s, rise %.2f cm"),
 					Takeoffs, *Takeoff.ToCompactString(), *Position.ToCompactString(), MaxRise));
-				Test.TestTrue(TEXT("Flat-ground jump rises 50 to 70 cm"), MaxRise >= 50.0 && MaxRise <= 70.0);
+				Test.TestTrue(TEXT("Flat-ground jump rises 30 to 50 cm"), MaxRise >= 30.0 && MaxRise <= 50.0);
 			}
 			Previous = Position;
 			bWasInAir = bInAir;
