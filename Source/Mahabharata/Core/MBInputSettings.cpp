@@ -11,5 +11,9 @@ UMBInputSettings::UMBInputSettings()
 	JumpKeys = { EKeys::SpaceBar };
 	SprintKeys = { EKeys::LeftShift };
 	ToggleWalkKeys = { EKeys::LeftControl };
+	LightAttackKeys = { EKeys::LeftMouseButton };
+	HeavyAttackKeys = { EKeys::E };
+	BlockKeys = { EKeys::RightMouseButton };
+	DodgeKeys = { EKeys::LeftAlt };
 	LookKey = EKeys::Mouse2D;
 }
