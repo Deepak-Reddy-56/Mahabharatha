@@ -3,6 +3,8 @@
 #include "Characters/MBPlayerCharacter.h"
 
 #include "Animation/AnimInstance.h"
+#include "Combat/MBVitalsComponent.h"
+#include "Combat/MBCombatComponent.h"
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -21,6 +23,9 @@ AMBPlayerCharacter::AMBPlayerCharacter()
 {
 	// Tick drives camera proximity and a short visual landing response.
 	PrimaryActorTick.bCanEverTick = true;
+
+	Vitals = CreateDefaultSubobject<UMBVitalsComponent>(TEXT("Vitals"));
+	Combat = CreateDefaultSubobject<UMBCombatComponent>(TEXT("Combat"));
 
 	GetCapsuleComponent()->InitCapsuleSize(42.0f, 96.0f);
 
@@ -141,11 +146,23 @@ void AMBPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
 	EnhancedInput->BindAction(Actions.Sprint, ETriggerEvent::Completed, this, &ThisClass::HandleSprintCompleted);
 	EnhancedInput->BindAction(Actions.Sprint, ETriggerEvent::Canceled, this, &ThisClass::HandleSprintCompleted);
 	EnhancedInput->BindAction(Actions.ToggleWalk, ETriggerEvent::Started, this, &ThisClass::HandleToggleWalk);
+	EnhancedInput->BindAction(Actions.LightAttack, ETriggerEvent::Started, this, &ThisClass::HandleLightAttack);
+	EnhancedInput->BindAction(Actions.HeavyAttack, ETriggerEvent::Started, this, &ThisClass::HandleHeavyAttack);
+	EnhancedInput->BindAction(Actions.Block, ETriggerEvent::Started, this, &ThisClass::HandleBlockStarted);
+	EnhancedInput->BindAction(Actions.Block, ETriggerEvent::Completed, this, &ThisClass::HandleBlockEnded);
+	EnhancedInput->BindAction(Actions.Block, ETriggerEvent::Canceled, this, &ThisClass::HandleBlockEnded);
+	EnhancedInput->BindAction(Actions.Dodge, ETriggerEvent::Started, this, &ThisClass::HandleDodge);
 }
+
+void AMBPlayerCharacter::HandleLightAttack() { Combat->Attack(false); }
+void AMBPlayerCharacter::HandleHeavyAttack() { Combat->Attack(true); }
+void AMBPlayerCharacter::HandleBlockStarted() { Combat->SetBlocking(true); }
+void AMBPlayerCharacter::HandleBlockEnded() { Combat->SetBlocking(false); }
+void AMBPlayerCharacter::HandleDodge() { Combat->Dodge(); }
 
 void AMBPlayerCharacter::HandleMove(const FInputActionValue& Value)
 {
-	if (!Controller)
+	if (!Controller || Vitals->IsDead())
 	{
 		return;
 	}
