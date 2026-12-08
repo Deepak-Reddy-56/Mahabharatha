@@ -20,6 +20,13 @@ public class Mahabharata : ModuleRules
 			"EnhancedInput",
 			"DeveloperSettings"
 		});
+		if (Target.bBuildEditor)
+		{
+			PrivateDependencyModuleNames.AddRange(new string[]
+			{
+				"AnimGraph", "AnimationBlueprintLibrary", "AssetTools", "BlueprintGraph", "UnrealEd"
+			});
+		}
 
 		// Keep dependencies minimal (spec section 5). Add AIModule, NavigationSystem,
 		// GameplayTasks and UMG in the milestones that need them.

@@ -70,6 +70,12 @@ bool UMBCombatComponent::IsActionMontagePlaying() const
 void UMBCombatComponent::StopActionMontage()
 {
     ACharacter* Character = Cast<ACharacter>(GetOwner());
+    if (State == EMBCombatState::Dodging && Character)
+    {
+        FVector& Velocity = Character->GetCharacterMovement()->Velocity;
+        Velocity.X = 0.f;
+        Velocity.Y = 0.f;
+    }
     if (PlayingMontage && Character && Character->GetMesh())
         if (UAnimInstance* Anim = Character->GetMesh()->GetAnimInstance())
             Anim->Montage_Stop(0.12f, PlayingMontage);
@@ -203,11 +209,11 @@ bool UMBCombatComponent::Dodge()
         return false;
     }
     if (!Vitals->SpendStamina(S->DodgeCost)) { CancelAction(); return false; }
-    FVector Direction = Character->GetLastMovementInputVector().GetSafeNormal2D();
-    if (Direction.IsNearlyZero()) Direction = Character->GetActorForwardVector();
-    Character->SetActorRotation(Direction.Rotation());
-    // In-place roll with collision-aware CharacterMovement impulse; use no root-motion translation.
-    Character->GetCharacterMovement()->Velocity = Direction * FMath::Max(0.f, S->DodgeSpeed);
+    DodgeDirection = Character->GetLastMovementInputVector().GetSafeNormal2D();
+    if (DodgeDirection.IsNearlyZero()) DodgeDirection = Character->GetActorForwardVector();
+    Character->SetActorRotation(DodgeDirection.Rotation());
+    // Clear locomotion momentum before the roll. CharacterMovement owns all displacement and collision.
+    Character->GetCharacterMovement()->Velocity = PlayingMontage ? FVector::ZeroVector : DodgeDirection * S->DodgeSpeed;
     Enter(EMBCombatState::Dodging, FMath::Max(0.1f, S->DodgeSeconds));
     return true;
 }
@@ -351,6 +357,20 @@ void UMBCombatComponent::TickComponent(float Dt, ELevelTick TickType, FActorComp
             return;
         }
         if (State == EMBCombatState::Active) SweepTargets();
+        if (State == EMBCombatState::Dodging)
+        {
+            ACharacter* Character = CastChecked<ACharacter>(GetOwner());
+            UCharacterMovementComponent* Movement = Character->GetCharacterMovement();
+            if (Movement->IsMovingOnGround())
+            {
+                const float Time = Character->GetMesh()->GetAnimInstance()->Montage_GetPosition(PlayingMontage);
+                // Roll frames 2–27 cover push-off through the feet returning to the floor.
+                // The remainder of the clip is the planted stand-up, with no extra travel.
+                const float Phase = FMath::GetRangePct(FVector2f(2.f / 30.f, 27.f / 30.f), Time);
+                const float Speed = Phase > 0.f && Phase < 1.f ? S->DodgeSpeed * FMath::Sin(PI * Phase) : 0.f;
+                Movement->Velocity = DodgeDirection * Speed;
+            }
+        }
         return;
     }
     if (!S->bAllowUnanimatedPrototype) { CancelAction(); return; }

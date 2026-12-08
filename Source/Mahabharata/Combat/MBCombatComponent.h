@@ -54,6 +54,7 @@ private:
     bool bHasSampledHand = false;
     FVector PreviousRightHand = FVector::ZeroVector;
     FVector PreviousLeftHand = FVector::ZeroVector;
+    FVector DodgeDirection = FVector::ZeroVector;
     float CommittedDamage = 0.f;
     UPROPERTY(Transient) TObjectPtr<UMBVitalsComponent> Vitals;
     EMBCombatState State = EMBCombatState::Idle;

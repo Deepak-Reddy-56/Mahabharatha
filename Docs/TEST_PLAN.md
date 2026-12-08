@@ -55,18 +55,26 @@ In PIE, open the console (`), run `showdebug enhancedinput`, press the keys and 
 |---|---|---|---|
 | A-PERF-1 | `stat fps`, `stat unit` in `L_Dev_Movement`, 60 s run-around | Avg FPS, Game/Draw/GPU ms (into PERFORMANCE.md) | Blocked ? run-around pending. Stationary capture recorded. |
 
-## Milestone B prototype checks (planned, not executed)
-- Launch the packaged build with -MBCombatTraining. Two cube dummies should spawn in the existing movement map.
-- Face a dummy at close range and press LMB; health should fall by 25 once per attack, not once per frame.
-- Press E for a heavy attack; expected damage 45 and stamina cost 24.
-- Light attack costs 12 stamina; one light input during recovery queues the next attack.
-- Attack outside range or behind a wall should not damage a dummy.
-- Right mouse button holds guard; release and canceled input return to idle. Directional mitigation is unit-tested separately; the dummy does not attack.
-- Left Alt applies a prototype movement impulse and spends 20 stamina. Dodge animation and invulnerability are not implemented.
-- Stamina must not go below zero and regenerates after the configured delay when idle or guarding.
-- Dummy resets after three seconds at zero health. Movement, jump and camera regressions must be rechecked.
-- Run Mahabharata.MilestoneB.Vitals and Mahabharata.MilestoneB.GuardAngle in the editor.
-- Animation-driven hit windows, blade sweeps, visible sword, sound, hit reactions, guard/dodge poses, death animations and enemy-driven defense tests remain pending.
+## Milestone B animated combat
+
+Runner: Codex, 2026-12-08, UE 5.8.4 (`58902052`), `feature/milestone-b-combat`, Win64 Development. The founder authorized this integration based on acceptance of the grounded-jump build. The outstanding Milestone A manual checklist remains open.
+
+| Check | Result and observation |
+| --- | --- |
+| Editor compilation | Pass. MSVC 14.50 and Windows SDK 10.0.26100.0. |
+| Unreal automation | Pass. `Mahabharata.MilestoneB.Vitals` and `Mahabharata.MilestoneB.GuardAngle`. |
+| Content validation | Pass. Data Validation exited with zero errors and warnings. |
+| Insufficient stamina and exact payment | Pass. 11 stamina produced no montage or damage. At exactly 12 and 24 stamina, respectively, both actions committed and reduced stamina to zero. |
+| Manny punch poses and contact | Pass. Lead and rear hands moved 79.8 and 88.1 cm from idle during their montages. Each dummy health change occurred once while `Active`, at 0.167 s for 25 damage and 0.233 s for 45 damage. |
+| Range and interruption | Pass. No damage to an out-of-range dummy. Interruptions before and during contact cleared paid authorization and returned to idle. |
+| RMB guard | Pass. Held across three loop crossings with 0.37 cm maximum hand drift. Release returned the hand to its locomotion pose. |
+| Left Alt dodge | Pass. Roll displaced 89.8 cm on flat ground, with 0 cm travel during stand-up. An obstacle limited travel to 26.4 cm. |
+| Locomotion and jump | Pass. The pawn covered 361.3 cm during the forward and jump input sequence. Jump height was 39.3 cm. |
+| Win64 Development archive and training launch | Pass. RunUAT exited 0 and archived `.pak`, `.utoc` and `.ucas`. The executable loaded `L_Dev_Movement` with `-MBCombatTraining`, two live dummies and all six montages. |
+| Packaged courtyard movement regression | Pass. The normal courtyard run at a 60 FPS cap covered 244.4 m in 60.01 s with eight takeoffs and jump heights of 39.29–39.32 cm. |
+| 1080p offscreen courtyard route with training enabled | Fail. The Intel UHD run averaged 4.23 FPS and captured six takeoffs out of eight. Each observed jump rose about 39.3 cm. A fixed-step NullRHI training run produced eight jumps in range and two extra falling transitions over course geometry. |
+
+Evidence is under `Saved/Validation/MilestoneB/`, including `editor-build.log`, `Automation/index.json`, `data-validation.log`, `poses.json`, `combat-pie.json`, `package-console.log`, `packaged-smoke.log`, `packaged-headless.log` and `packaged-movement.log`. The rendered PIE run confirmed both punch poses and timed damage. The full probe used evaluated bones with NullRHI and a 60 Hz fixed simulation. Launch and controls are in [Combat animation setup](COMBAT_ANIMATION_SETUP.md).
 
 ## Later milestones (summary from spec)
 B: attack timing, duplicate-damage prevention, block and stamina. C: arrow collision, AI navigation, unreachable targets. D: enemy death, encounter progression, checkpoint recovery, pause and restart. E: asset licensing completeness. G: packaged stability, full performance pass.

@@ -61,6 +61,8 @@ AMBPlayerCharacter::AMBPlayerCharacter()
 
 	// Standard UE5 Mannequin alignment: feet at capsule bottom, facing +X.
 	GetMesh()->SetRelativeLocationAndRotation(FVector(0.0f, 0.0f, -96.0f), FRotator(0.0f, -90.0f, 0.0f));
+	// Combat contact uses evaluated hand bones even when the camera hides Manny.
+	GetMesh()->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
 }
 
 void AMBPlayerCharacter::PostInitializeComponents()
