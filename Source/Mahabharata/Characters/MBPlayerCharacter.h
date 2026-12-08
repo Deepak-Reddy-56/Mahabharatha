@@ -7,6 +7,8 @@
 #include "MBPlayerCharacter.generated.h"
 
 class UCameraComponent;
+class UMBVitalsComponent;
+class UMBCombatComponent;
 class USpringArmComponent;
 struct FInputActionValue;
 
@@ -70,6 +72,12 @@ protected:
 	virtual void BeginPlay() override;
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
 
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Combat")
+	TObjectPtr<UMBVitalsComponent> Vitals;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Combat")
+	TObjectPtr<UMBCombatComponent> Combat;
+
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera")
 	TObjectPtr<USpringArmComponent> CameraBoom;
 
@@ -88,6 +96,11 @@ protected:
 	float HideMeshCameraDistance = 70.0f;
 
 private:
+	void HandleLightAttack();
+	void HandleHeavyAttack();
+	void HandleBlockStarted();
+	void HandleBlockEnded();
+	void HandleDodge();
 	void HandleMove(const FInputActionValue& Value);
 	void HandleLook(const FInputActionValue& Value);
 	void HandleSprintStarted();
