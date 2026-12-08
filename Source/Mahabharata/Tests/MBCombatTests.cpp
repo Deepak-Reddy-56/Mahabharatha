@@ -14,6 +14,8 @@ bool FMBVitalsTest::RunTest(const FString& Parameters)
     TestEqual(TEXT("Damage applied"), V->ApplyDamage(25.f),25.f);
     TestEqual(TEXT("Health reduced"), V->GetHealth(),75.f);
     TestEqual(TEXT("Negative damage rejected"), V->ApplyDamage(-1.f),0.f);
+    TestTrue(TEXT("Exact balance affordable"), V->CanSpendStamina(100.f));
+    TestFalse(TEXT("Over balance unaffordable"), V->CanSpendStamina(100.01f));
     TestTrue(TEXT("Spend stamina"), V->SpendStamina(80.f));
     TestFalse(TEXT("Overspend rejected"), V->SpendStamina(21.f));
     TestFalse(TEXT("Negative cost rejected"), V->SpendStamina(-1.f));
@@ -26,6 +28,16 @@ bool FMBVitalsTest::RunTest(const FString& Parameters)
     TestFalse(TEXT("Dead cannot spend"), V->SpendStamina(1.f));
     V->ResetVitals();
     TestFalse(TEXT("Reset restores health"), V->IsDead());
+    TestTrue(TEXT("Drain to eleven"), V->SpendStamina(89.f));
+    TestFalse(TEXT("Light attack rejected at eleven"), V->SpendStamina(12.f));
+    TestFalse(TEXT("Heavy attack rejected at eleven"), V->SpendStamina(24.f));
+    TestFalse(TEXT("Dodge rejected at eleven"), V->SpendStamina(20.f));
+    TestEqual(TEXT("Rejected costs leave balance unchanged"), V->GetStamina(),11.f);
+    V->ResetVitals();
+    TestTrue(TEXT("Drain to exact light cost"), V->SpendStamina(88.f));
+    TestTrue(TEXT("Last affordable light attack pays"), V->SpendStamina(12.f));
+    TestEqual(TEXT("Exact payment leaves zero"), V->GetStamina(),0.f);
+    TestFalse(TEXT("Next attack denied at zero"), V->SpendStamina(12.f));
     return true;
 }
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FMBGuardAngleTest, "Mahabharata.MilestoneB.GuardAngle",
