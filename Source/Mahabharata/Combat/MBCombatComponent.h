@@ -24,6 +24,9 @@ public:
     UFUNCTION(BlueprintCallable, Category="Combat") void SetBlocking(bool bHeld);
     UFUNCTION(BlueprintCallable, Category="Combat") bool Dodge();
     UFUNCTION(BlueprintPure, Category="Combat") bool HasPaidAttack() const { return bAttackPaid; }
+    UFUNCTION(BlueprintPure, Category="Combat") FText GetActionFeedback() const { return ActionFeedback; }
+    void OpenHitWindow(const UAnimMontage* Montage);
+    void CloseHitWindow(const UAnimMontage* Montage);
     float ReceiveHit(float Damage, const AActor* Source);
     static bool IsFrontal(const FVector& Forward, const FVector& TowardAttacker, float HalfAngle);
 private:
@@ -32,12 +35,25 @@ private:
     void FinishAction();
     bool PlayActionMontage(UAnimMontage* Montage, bool bLoop = false);
     void StopActionMontage();
+    void CancelAction();
+    void SetFeedback(const TCHAR* Message);
+    bool IsActionMontagePlaying() const;
+    bool HasAnimation(UAnimMontage* Montage) const;
+    void ClearPaidAttack();
     UPROPERTY(EditDefaultsOnly, Category="Animation") TObjectPtr<UAnimMontage> LightMontage;
     UPROPERTY(EditDefaultsOnly, Category="Animation") TObjectPtr<UAnimMontage> HeavyMontage;
     UPROPERTY(EditDefaultsOnly, Category="Animation") TObjectPtr<UAnimMontage> BlockMontage;
     UPROPERTY(EditDefaultsOnly, Category="Animation") TObjectPtr<UAnimMontage> DodgeMontage;
     UPROPERTY(Transient) TObjectPtr<UAnimMontage> PlayingMontage;
+    UPROPERTY(Transient) TObjectPtr<UAnimMontage> HitReactionMontage;
+    UPROPERTY(Transient) TObjectPtr<UAnimMontage> DeathMontage;
+    FText ActionFeedback;
+    float FeedbackRemaining = 0.f;
     bool bAttackPaid = false;
+    bool bHitWindowOpen = false;
+    bool bHasSampledHand = false;
+    FVector PreviousRightHand = FVector::ZeroVector;
+    FVector PreviousLeftHand = FVector::ZeroVector;
     float CommittedDamage = 0.f;
     UPROPERTY(Transient) TObjectPtr<UMBVitalsComponent> Vitals;
     EMBCombatState State = EMBCombatState::Idle;
