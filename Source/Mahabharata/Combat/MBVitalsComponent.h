@@ -13,6 +13,7 @@ public:
     UFUNCTION(BlueprintPure, Category="Vitals") float GetStamina() const { return Stamina; }
     UFUNCTION(BlueprintPure, Category="Vitals") bool IsDead() const { return Health <= 0.f; }
     UFUNCTION(BlueprintCallable, Category="Vitals") float ApplyDamage(float Amount);
+    UFUNCTION(BlueprintPure, Category="Vitals") bool CanSpendStamina(float Amount) const;
     UFUNCTION(BlueprintCallable, Category="Vitals") bool SpendStamina(float Amount);
     void Recover(float DeltaSeconds);
     void ResetVitals();
