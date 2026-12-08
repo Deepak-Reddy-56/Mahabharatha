@@ -63,7 +63,7 @@ Headless (from a terminal; adjust paths):
   -ExecCmds="Automation RunTests Mahabharata.MilestoneA" -TestExit="Automation Test Queue Empty" -unattended -nullrhi -nosplash ^
   -ReportExportPath="D:\Mahabharata\Saved\Validation\MilestoneA\Automation"
 ```
-Check the JSON report (or `Test Completed` lines in `Saved/Logs/Mahabharata.log`) and **confirm 4 tests ran**. A wrong filter runs nothing and still looks clean.
+Check the JSON report (or `Test Completed` lines in `Saved/Logs/Mahabharata.log`) and **confirm the four original tests and the new LandingFeedback editor test ran (five editor tests total)**. The CourtyardRoute test additionally requires a possessed game client. A wrong filter runs nothing and still looks clean.
 
 Content check (run before every package):
 ```
