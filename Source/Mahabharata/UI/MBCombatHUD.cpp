@@ -23,4 +23,6 @@ void AMBCombatHUD::DrawHUD()
     DrawText(FString::Printf(TEXT("Stamina %.0f"), Vitals->GetStamina()), FLinearColor::White, X, Y+48.f);
     DrawText(UEnum::GetValueAsString(Combat->GetState()), FLinearColor::White, X, Y+70.f);
     DrawText(TEXT("LMB light | E heavy | RMB guard | Alt dodge"), FLinearColor::White, X, Y+95.f);
+    if (!Combat->GetActionFeedback().IsEmpty())
+        DrawText(Combat->GetActionFeedback().ToString(), FLinearColor(1.f,0.65f,0.2f), X, Y+120.f);
 }
