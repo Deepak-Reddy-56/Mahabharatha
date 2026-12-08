@@ -19,7 +19,7 @@ report = {"runs": []}
 output = Path(os.environ["MB_JUMP_REPORT"])
 cases = [("configured", None)]
 if os.getenv("MB_JUMP_COMPARE") == "1":
-    cases += [("short", (390, 1.6, 0.23, 90)), ("medium", (410, 1.45, 0.25, 90))]
+    cases += [("short", (320, 1.5, 0.15, 90)), ("previous", (410, 1.45, 0.25, 90))]
 elif os.getenv("MB_JUMP_COURSE") == "1":
     cases += [("hold_forward", None), ("standing", None)]
 frame = 0
@@ -169,6 +169,7 @@ def tick(_delta):
                 time=unreal.GameplayStatics.get_time_seconds(world), z=pos.z, x=pos.x,
                 vx=vel.x, vz=vel.z, falling=move.is_falling(),
                 camera_z=camera.get_camera_location().z,
+                landing_compression=pawn.get_landing_compression(),
                 foot_l=mesh.get_socket_location("foot_l").z, foot_r=mesh.get_socket_location("foot_r").z))
         frame += 1
         if frame == 155:
