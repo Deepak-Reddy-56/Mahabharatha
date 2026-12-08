@@ -96,7 +96,7 @@ void UMBCombatComponent::SweepTargets()
     const float Reach = FMath::Max(20.f, S->Reach);
     TArray<FOverlapResult> Hits;
     FCollisionQueryParams Query(SCENE_QUERY_STAT(MBCombatPrototype), false, Owner);
-    FCollisionObjectQueryParams Objects = FCollisionObjectQueryParams::AllObjects;
+    FCollisionObjectQueryParams Objects(FCollisionObjectQueryParams::AllObjects);
     GetWorld()->OverlapMultiByObjectType(Hits, Origin + Owner->GetActorForwardVector() * Reach * 0.5f,
         FQuat::Identity, Objects, FCollisionShape::MakeSphere(Reach * 0.5f), Query);
     for (const FOverlapResult& Hit : Hits)
@@ -131,12 +131,23 @@ void UMBCombatComponent::FinishAction()
 void UMBCombatComponent::TickComponent(float Dt, ELevelTick TickType, FActorComponentTickFunction* Function)
 {
     Super::TickComponent(Dt, TickType, Function);
-    if (!Vitals || Vitals->IsDead()) { Enter(EMBCombatState::Dead); return; }
-    if (State == EMBCombatState::Idle) Vitals->Recover(Dt);
+    if (!Vitals || Vitals->IsDead())
+    {
+        if (State != EMBCombatState::Dead)
+        {
+            bQueuedLight = false;
+            HitActors.Reset();
+            Enter(EMBCombatState::Dead);
+            if (ACharacter* Character = Cast<ACharacter>(GetOwner())) Character->GetCharacterMovement()->DisableMovement();
+        }
+        return;
+    }
+    if (State == EMBCombatState::Idle || State == EMBCombatState::Blocking) Vitals->Recover(Dt);
     const auto* S = GetDefault<UMBCombatSettings>();
     if (State == EMBCombatState::Idle || State == EMBCombatState::Blocking) return;
+    // Never sample an expired hit window after a long frame.
+    if (State == EMBCombatState::Active && Remaining > 0.f) SweepTargets();
     Remaining -= Dt;
-    if (State == EMBCombatState::Active) SweepTargets();
     if (Remaining > 0.f) return;
     switch (State)
     {
