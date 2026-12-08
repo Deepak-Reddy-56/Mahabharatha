@@ -71,6 +71,8 @@ bool FMBInputBuildsAllActions::RunTest(const FString& Parameters)
 	const int32 Expected = CountValid(Settings->MoveForwardKeys) + CountValid(Settings->MoveBackwardKeys)
 		+ CountValid(Settings->MoveLeftKeys) + CountValid(Settings->MoveRightKeys)
 		+ CountValid(Settings->JumpKeys) + CountValid(Settings->SprintKeys) + CountValid(Settings->ToggleWalkKeys)
+		+ CountValid(Settings->LightAttackKeys) + CountValid(Settings->HeavyAttackKeys)
+		+ CountValid(Settings->BlockKeys) + CountValid(Settings->DodgeKeys)
 		+ (Settings->LookKey.IsValid() ? 1 : 0);
 	TestEqual(TEXT("One mapping per configured key"), Actions.MappingContext->GetMappings().Num(), Expected);
 
@@ -122,6 +124,10 @@ bool FMBInputSkipsInvalidKeys::RunTest(const FString& Parameters)
 	Settings->JumpKeys.Reset();
 	Settings->SprintKeys.Reset();
 	Settings->ToggleWalkKeys.Reset();
+	Settings->LightAttackKeys.Reset();
+	Settings->HeavyAttackKeys.Reset();
+	Settings->BlockKeys.Reset();
+	Settings->DodgeKeys.Reset();
 	Settings->LookKey = EKeys::Invalid;
 
 	const FMBInputActions Actions = MBDefaultInput::Build(GetTransientPackage(), *Settings);
