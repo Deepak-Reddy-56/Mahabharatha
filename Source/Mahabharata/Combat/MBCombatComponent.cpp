@@ -22,6 +22,8 @@ void UMBCombatComponent::BeginPlay()
     Super::BeginPlay();
     Vitals = GetOwner()->FindComponentByClass<UMBVitalsComponent>();
     const auto* S = GetDefault<UMBCombatSettings>();
+    if (ACharacter* Character = Cast<ACharacter>(GetOwner()))
+        if (Character->GetMesh()) AddTickPrerequisiteComponent(Character->GetMesh());
     if (!LightMontage) LightMontage = S->LightAttackAnimation.LoadSynchronous();
     if (!HeavyMontage) HeavyMontage = S->HeavyAttackAnimation.LoadSynchronous();
     if (!BlockMontage) BlockMontage = S->BlockAnimation.LoadSynchronous();
@@ -47,6 +49,7 @@ bool UMBCombatComponent::PlayActionMontage(UAnimMontage* Montage, bool bLoop)
     if (!HasAnimation(Montage)) return false;
     ACharacter* Character = CastChecked<ACharacter>(GetOwner());
     UAnimInstance* Anim = Character->GetMesh()->GetAnimInstance();
+    if (bLoop && Montage->GetSectionIndex(FName(TEXT("Hold"))) == INDEX_NONE) return false;
     if (Anim->Montage_Play(Montage) <= 0.f) return false;
     PlayingMontage = Montage;
     if (bLoop)
