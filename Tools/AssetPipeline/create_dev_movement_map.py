@@ -14,7 +14,7 @@ What it builds (all from /Engine/BasicShapes, so no third-party assets):
   - A 2 m ledge (jump-height check: should NOT be reachable with default jump)
 
 Safe to re-run: it refuses to overwrite an existing map unless OVERWRITE is True.
-Status: written for UE 5.8's Python API; not yet executed (see Docs/TEST_PLAN.md).
+Verified with the Python commandlet in UE 5.8.4.
 """
 
 import math
@@ -87,7 +87,7 @@ def build_greybox():
     block("Corner_WallA", (-1500, 1500, 200), (800, 40, 400))
     block("Corner_WallB", (-1900, 1880, 200), (40, 800, 400))
 
-    # 2 m ledge: should be too high for the default jump (JumpZVelocity 520).
+    # A 2 m ledge should be too high for a normal standing or running jump.
     block("Ledge_200cm", (1500, 1500, 100), (400, 400, 200))
 
     # Pillars to run around (scale feel; spaced like a courtyard colonnade).

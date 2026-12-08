@@ -1,0 +1,330 @@
+{
+  "file": "Universal-Animation-Library-Standard.zip",
+  "bytes": 15904933,
+  "sha256": "cc73fc4e495b82958207316596317a3f40b9fa38065bde1027937452da537724",
+  "source": "https://quaternius.com/packs/universalanimationlibrary.html",
+  "download_url": "https://github.com/WaviestSun/atelier-packs/releases/download/characters-1/Universal-Animation-Library-Standard.zip",
+  "license": "CC0-1.0",
+  "inspection": {
+    "expanded_bytes": 63648179,
+    "members": [
+      {
+        "path": "Universal Animation Library[Standard]/",
+        "bytes": 0,
+        "data_candidate": false
+      },
+      {
+        "path": "Universal Animation Library[Standard]/Godot_Setup.png",
+        "bytes": 499312,
+        "data_candidate": true
+      },
+      {
+        "path": "Universal Animation Library[Standard]/License.txt",
+        "bytes": 332,
+        "data_candidate": true
+      },
+      {
+        "path": "Universal Animation Library[Standard]/README.txt",
+        "bytes": 702,
+        "data_candidate": true
+      },
+      {
+        "path": "Universal Animation Library[Standard]/Unity/",
+        "bytes": 0,
+        "data_candidate": false
+      },
+      {
+        "path": "Universal Animation Library[Standard]/Unity/UAL1_Standard.fbx",
+        "bytes": 23754684,
+        "data_candidate": true
+      },
+      {
+        "path": "Universal Animation Library[Standard]/Unity/UAL1_Standard_RM.fbx",
+        "bytes": 23767852,
+        "data_candidate": true
+      },
+      {
+        "path": "Universal Animation Library[Standard]/Unity_Setup.png",
+        "bytes": 237945,
+        "data_candidate": true
+      },
+      {
+        "path": "Universal Animation Library[Standard]/Unreal-Godot/",
+        "bytes": 0,
+        "data_candidate": false
+      },
+      {
+        "path": "Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb",
+        "bytes": 7618436,
+        "data_candidate": true
+      },
+      {
+        "path": "Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard_RM.glb",
+        "bytes": 7620504,
+        "data_candidate": true
+      },
+      {
+        "path": "Universal Animation Library[Standard]/Unreal_Setup.png",
+        "bytes": 148412,
+        "data_candidate": true
+      }
+    ]
+  },
+  "selected_members": {
+    "License.txt": {
+      "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061",
+      "bytes": 332,
+      "inspection": null
+    },
+    "UAL1_Standard.glb": {
+      "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+      "bytes": 7618436,
+      "inspection": {
+        "primitives": [
+          {
+            "mesh": "Mannequin",
+            "vertices": 3389,
+            "triangles": 5732,
+            "position_min": [
+              -0.9722270965576172,
+              0.0004614409990608692,
+              -0.164154052734375
+            ],
+            "position_max": [
+              0.9722270965576172,
+              1.829177975654602,
+              0.2054443359375
+            ],
+            "material": 0
+          },
+          {
+            "mesh": "Mannequin",
+            "vertices": 5157,
+            "triangles": 8012,
+            "position_min": [
+              -0.9503883123397827,
+              0.09957661479711533,
+              -0.12136195600032806
+            ],
+            "position_max": [
+              0.9503883123397827,
+              1.6652591228485107,
+              0.116485595703125
+            ],
+            "material": 1
+          }
+        ],
+        "materials": [
+          {
+            "doubleSided": true,
+            "name": "M_Main",
+            "pbrMetallicRoughness": {
+              "baseColorFactor": [
+                0.7990983128547668,
+                0.40197819471359253,
+                0.042311523109674454,
+                1
+              ],
+              "metallicFactor": 0,
+              "roughnessFactor": 0.5
+            }
+          },
+          {
+            "doubleSided": true,
+            "name": "M_Joints",
+            "pbrMetallicRoughness": {
+              "baseColorFactor": [
+                0.40197500586509705,
+                0.132868230342865,
+                0.7083759903907776,
+                1
+              ],
+              "metallicFactor": 0,
+              "roughnessFactor": 0.5
+            }
+          }
+        ],
+        "images": [],
+        "buffers": [
+          {
+            "byteLength": 5750336
+          }
+        ],
+        "skins": [
+          65
+        ],
+        "animations": [
+          "A_TPose",
+          "Crouch_Fwd_Loop",
+          "Crouch_Idle_Loop",
+          "Dance_Loop",
+          "Death01",
+          "Driving_Loop",
+          "Fixing_Kneeling",
+          "Hit_Chest",
+          "Hit_Head",
+          "Idle_Loop",
+          "Idle_Talking_Loop",
+          "Idle_Torch_Loop",
+          "Interact",
+          "Jog_Fwd_Loop",
+          "Jump_Land",
+          "Jump_Loop",
+          "Jump_Start",
+          "PickUp_Table",
+          "Pistol_Aim_Down",
+          "Pistol_Aim_Neutral",
+          "Pistol_Aim_Up",
+          "Pistol_Idle_Loop",
+          "Pistol_Reload",
+          "Pistol_Shoot",
+          "Punch_Cross",
+          "Punch_Jab",
+          "Push_Loop",
+          "Roll",
+          "Sitting_Enter",
+          "Sitting_Exit",
+          "Sitting_Idle_Loop",
+          "Sitting_Talking_Loop",
+          "Spell_Simple_Enter",
+          "Spell_Simple_Exit",
+          "Spell_Simple_Idle_Loop",
+          "Spell_Simple_Shoot",
+          "Sprint_Loop",
+          "Swim_Fwd_Loop",
+          "Swim_Idle_Loop",
+          "Sword_Attack",
+          "Sword_Idle",
+          "Walk_Formal_Loop",
+          "Walk_Loop"
+        ]
+      }
+    },
+    "UAL1_Standard_RM.glb": {
+      "sha256": "be684571ed655a1b892c2c07e6e2aeca053b606c442d34004adaf1d944090d01",
+      "bytes": 7620504,
+      "inspection": {
+        "primitives": [
+          {
+            "mesh": "Mannequin",
+            "vertices": 3389,
+            "triangles": 5732,
+            "position_min": [
+              -0.9722270965576172,
+              0.0004614409990608692,
+              -0.164154052734375
+            ],
+            "position_max": [
+              0.9722270965576172,
+              1.829177975654602,
+              0.2054443359375
+            ],
+            "material": 0
+          },
+          {
+            "mesh": "Mannequin",
+            "vertices": 5157,
+            "triangles": 8012,
+            "position_min": [
+              -0.9503883123397827,
+              0.09957661479711533,
+              -0.12136195600032806
+            ],
+            "position_max": [
+              0.9503883123397827,
+              1.6652591228485107,
+              0.116485595703125
+            ],
+            "material": 1
+          }
+        ],
+        "materials": [
+          {
+            "doubleSided": true,
+            "name": "M_Main",
+            "pbrMetallicRoughness": {
+              "baseColorFactor": [
+                0.7990983128547668,
+                0.40197819471359253,
+                0.042311523109674454,
+                1
+              ],
+              "metallicFactor": 0,
+              "roughnessFactor": 0.5
+            }
+          },
+          {
+            "doubleSided": true,
+            "name": "M_Joints",
+            "pbrMetallicRoughness": {
+              "baseColorFactor": [
+                0.40197500586509705,
+                0.132868230342865,
+                0.7083759903907776,
+                1
+              ],
+              "metallicFactor": 0,
+              "roughnessFactor": 0.5
+            }
+          }
+        ],
+        "images": [],
+        "buffers": [
+          {
+            "byteLength": 5752052
+          }
+        ],
+        "skins": [
+          65
+        ],
+        "animations": [
+          "A_TPose",
+          "Crouch_Fwd_Loop",
+          "Crouch_Idle_Loop",
+          "Dance_Loop",
+          "Death01",
+          "Driving_Loop",
+          "Fixing_Kneeling",
+          "Hit_Chest",
+          "Hit_Head",
+          "Idle_Loop",
+          "Idle_Talking_Loop",
+          "Idle_Torch_Loop",
+          "Interact",
+          "Jog_Fwd_Loop",
+          "Jump_Land",
+          "Jump_Loop",
+          "Jump_Start",
+          "PickUp_Table",
+          "Pistol_Aim_Down",
+          "Pistol_Aim_Neutral",
+          "Pistol_Aim_Up",
+          "Pistol_Idle_Loop",
+          "Pistol_Reload",
+          "Pistol_Shoot",
+          "Punch_Cross",
+          "Punch_Jab",
+          "Push_Loop",
+          "Roll",
+          "Sitting_Enter",
+          "Sitting_Exit",
+          "Sitting_Idle_Loop",
+          "Sitting_Talking_Loop",
+          "Spell_Simple_Enter",
+          "Spell_Simple_Exit",
+          "Spell_Simple_Idle_Loop",
+          "Spell_Simple_Shoot",
+          "Sprint_Loop",
+          "Swim_Fwd_Loop",
+          "Swim_Idle_Loop",
+          "Sword_Attack",
+          "Sword_Idle",
+          "Walk_Formal_Loop",
+          "Walk_Loop"
+        ]
+      }
+    }
+  },
+  "acquired": "2026-12-07",
+  "license_record": "universalanimationlibrary-publisher-license.txt"
+}

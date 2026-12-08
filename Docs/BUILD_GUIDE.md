@@ -4,12 +4,12 @@ Target machine: Windows 11, i5-12450HX, RTX 4050 Laptop 6 GB, 16 GB RAM. Everyth
 
 ## 1. One-time installs
 1. **Epic Games Launcher** → Unreal Engine tab → Library → install **5.8** (latest hotfix). In *Options*, untick target platforms you don't need (Android, iOS, Linux) to save ~20 GB.
-2. **Visual Studio 2026 (recommended) or 2022 version 17.14+, Community edition**. Workload: *Game development with C++*. UE 5.8 minimums: **MSVC 14.38** (14.50 recommended) and **Windows SDK 10.0.22621.0** (10.0.26100.0 is the default). Add *.NET 8.0 runtime*. If a build fails early with SDK/toolchain errors, your installed versions are below these.
+2. **Visual Studio 2026 (recommended) or 2022 version 17.14+, Community edition**. Select *Game development with C++*, MSVC x64/x86 (UE minimum 14.38, recommended 14.50), Windows SDK (UE-supported minimum 10.0.22621.0, choose 10.0.26100.0), and *.NET Framework 4.8 SDK* for SwarmInterface. The C++ workload includes MSBuild. Build.bat and RunUAT automatically select Unreal's bundled .NET SDK 10.0. Under Installation locations, use `D:/VisualStudio/2026/Community` for the IDE, `D:/VisualStudio/PackageCache` for downloads, and `D:/VisualStudio/Shared` for shared components if selectable. Some shared prerequisites still occupy C:.
 3. **Git for Windows** and `git lfs install` (once per machine).
 4. Optional: **Rider** (free for non-commercial use — check the licence before relying on it for a commercial project) or VS Code + the C/C++ extension.
 
 ## 2. First open
-1. Put this repository at a short path without spaces, e.g. `D:\Dev\Mahabharata` (long paths break some UE tools).
+1. Put this repository at a short path without spaces, e.g. `D:\Mahabharata` (long paths break some UE tools).
 2. Right-click `Mahabharata.uproject` → **Generate Visual Studio project files**. (If the option is missing, open the `.uproject` with the launcher once to associate it.)
 3. Open the generated solution, set configuration **Development Editor | Win64**, startup project **Mahabharata**, and **Build** (Ctrl+Shift+B). Expect 5–15 minutes for the first build.
    - If RAM runs out (16 GB), close Chrome and the editor during builds. You can also limit parallel compile jobs: `%APPDATA%\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml` → `<ParallelExecutor><MaxProcessorCount>6</MaxProcessorCount></ParallelExecutor>`.
@@ -18,12 +18,16 @@ Target machine: Windows 11, i5-12450HX, RTX 4050 Laptop 6 GB, 16 GB RAM. Everyth
 
 ### Command-line build (same result, reproducible; editor must be closed)
 ```
-"C:\Program Files\Epic Games\UE_5.8\Engine\Build\BatchFiles\Build.bat" MahabharataEditor Win64 Development ^
-  -Project="D:\Dev\Mahabharata\Mahabharata.uproject" -WaitMutex
+"D:\UE_5.8\Engine\Build\BatchFiles\Build.bat" MahabharataEditor Win64 Development ^
+  -Project="D:\Mahabharata\Mahabharata.uproject" -WaitMutex
 ```
 Fix every error, and every warning in our files. Paste the full output if you need help.
 
-## 3. Add the placeholder mannequin (Epic content, UE-only)
+To keep the Unreal Build Accelerator cache on D:, add `-UBARootDir=D:/Mahabharata/DerivedDataCache/UBA`. For unattended editor checks, use the per-run cache flags in [Performance](PERFORMANCE.md).
+
+## 3. Verify the placeholder mannequin (Epic content, UE-only)
+The installed 5.8.4 Third Person template declares the High Characters resource. The placeholder set in this workspace comes from `D:/UE_5.8/Templates/TemplateResources/High/Characters/Content/Mannequins`. Its package paths match `Config/DefaultGame.ini`. The steps below are the editor fallback if these files are missing.
+
 Content Drawer → **+ Add** → **Add Feature or Content Pack** → **Blueprint Feature** tab → **Third Person** → *Add to Project*.
 
 Then check that these assets exist (search in the Content Drawer):
@@ -32,7 +36,7 @@ Then check that these assets exist (search in the Content Drawer):
 
 If either has a different path or name in your 5.8 install, update **Edit → Project Settings → Game → Mahabharata Placeholders**. The pack also adds its own Blueprints and a map; leave them — we don't use them, and they will be deleted when original characters arrive (Milestone E).
 
-## 4. Create the test map
+## 4. Create the test map when missing
 **Tools → Execute Python Script…** → `Tools/AssetPipeline/create_dev_movement_map.py`.
 It creates and saves `/Game/Maps/Dev/L_Dev_Movement`. If the script errors, copy the Output Log text and send it back. Manual fallback: File → New Level → *Basic*, add some cubes, save as `Content/Maps/Dev/L_Dev_Movement`.
 
@@ -54,24 +58,24 @@ Editor: **Tools → Session Frontend → Automation** → filter `Mahabharata` �
 
 Headless (from a terminal; adjust paths):
 ```
-"C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" ^
-  "D:\Dev\Mahabharata\Mahabharata.uproject" ^
-  -ExecCmds="Automation RunTest Mahabharata;Quit" -unattended -nullrhi -nosplash ^
-  -ReportExportPath="D:\Dev\TestReports\A"
+"D:\UE_5.8\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" ^
+  "D:\Mahabharata\Mahabharata.uproject" ^
+  -ExecCmds="Automation RunTests Mahabharata.MilestoneA" -TestExit="Automation Test Queue Empty" -unattended -nullrhi -nosplash ^
+  -ReportExportPath="D:\Mahabharata\Saved\Validation\MilestoneA\Automation"
 ```
 Check the JSON report (or `Test Completed` lines in `Saved/Logs/Mahabharata.log`) and **confirm 4 tests ran**. A wrong filter runs nothing and still looks clean.
 
 Content check (run before every package):
 ```
-UnrealEditor-Cmd.exe "D:\Dev\Mahabharata\Mahabharata.uproject" -run=DataValidation -unattended
+UnrealEditor-Cmd.exe "D:\Mahabharata\Mahabharata.uproject" -run=DataValidation -unattended
 ```
 
 ## 7. Package a Windows build
 Use the command line, so every build is reproducible (the editor's *Platforms → Windows → Package Project* runs the same steps):
 ```
-"C:\Program Files\Epic Games\UE_5.8\Engine\Build\BatchFiles\RunUAT.bat" BuildCookRun ^
-  -project="D:\Dev\Mahabharata\Mahabharata.uproject" -noP4 -platform=Win64 -clientconfig=Development ^
-  -build -cook -stage -pak -archive -archivedirectory="D:\Builds\Mahabharata\A" -utf8output
+"D:\UE_5.8\Engine\Build\BatchFiles\RunUAT.bat" BuildCookRun ^
+  -project="D:\Mahabharata\Mahabharata.uproject" -noP4 -platform=Win64 -clientconfig=Development ^
+  -build -cook -stage -pak -archive -archivedirectory="D:\Mahabharata\Packaged\MilestoneA" -utf8output
 ```
 - Success = `BUILD SUCCESSFUL`, exit code 0, and `.pak/.utoc/.ucas` files under `...\Windows\Mahabharata\Content\Paks`.
 - On failure, UAT prints the path to `Log.txt` and the cook log (`Cook-*.txt`). Search for the **first** `Error:`.
@@ -80,16 +84,11 @@ Use the command line, so every build is reproducible (the editor's *Platforms �
 
 Smoke run with a log:
 ```
-D:\Builds\Mahabharata\A\Windows\Mahabharata.exe -log -windowed -ResX=1280 -ResY=720 -abslog="D:\Builds\Mahabharata\A\smoke.log"
+D:\Mahabharata\Packaged\MilestoneA\Windows\Mahabharata.exe -log -windowed -ResX=1280 -ResY=720 -abslog="D:\Mahabharata\Packaged\MilestoneA\smoke.log"
 ```
 `smoke.log` should contain `LoadMap` with `/Game/Maps/Dev/L_Dev_Movement` and no `Fatal error`. Then work through the manual checklist in `Docs/TEST_PLAN.md`.
 
 ## 8. Git
-```
-git init
-git lfs install
-git add .gitattributes .gitignore
-git add .
-git commit -m "Milestone A: project setup and third-person movement"
-```
+
+This workspace has an existing baseline at `fce821d`. Review status and the LFS rules before staging any files. Use `git lfs install` if the local client still needs its LFS filters configured.
 Before pushing to GitHub: make the repository **private** (D-008). In GitHub billing, set the **Git LFS budget to $0** so overages are blocked rather than charged (D-009).

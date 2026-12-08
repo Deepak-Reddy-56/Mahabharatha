@@ -1,0 +1,43 @@
+{
+  "source": "https://polyhaven.com/a/dry_ground_rocks",
+  "metadata": "https://api.polyhaven.com/files/dry_ground_rocks",
+  "license": "CC0-1.0",
+  "license_evidence": "https://polyhaven.com/license",
+  "files": [
+    {
+      "file": "dry_ground_rocks_diff_1k.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/dry_ground_rocks/dry_ground_rocks_diff_1k.png",
+      "bytes": 6678731,
+      "publisher_md5": "cb8252788d4e55b606e0ef9c41aab4bb",
+      "sha256": "cdd2d7a65ddb048329147596b97dcca5ea9508d3458a1c62400906c24c9eea31",
+      "inspection": {
+        "width": 1024,
+        "height": 1024
+      }
+    },
+    {
+      "file": "dry_ground_rocks_arm_1k.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/dry_ground_rocks/dry_ground_rocks_arm_1k.png",
+      "bytes": 4838649,
+      "publisher_md5": "a75a10af23907a0e7128080193ed4b23",
+      "sha256": "8a27cfdad00a1d248aa673a3536e4c85ffaea0d44298c2f68747ac9f3fd8194d",
+      "inspection": {
+        "width": 1024,
+        "height": 1024
+      }
+    },
+    {
+      "file": "dry_ground_rocks_nor_dx_1k.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/dry_ground_rocks/dry_ground_rocks_nor_dx_1k.png",
+      "bytes": 6664557,
+      "publisher_md5": "494c1739e86c33afa838faa907a23b18",
+      "sha256": "b4f7d2c9102d9b075bbef5aec0bad2d4344ad005e4f6dc73c1affd00444a9b66",
+      "inspection": {
+        "width": 1024,
+        "height": 1024
+      }
+    }
+  ],
+  "acquired": "2026-12-07",
+  "license_record": "polyhaven-license-2026-12-07.html"
+}

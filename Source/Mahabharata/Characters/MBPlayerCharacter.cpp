@@ -7,6 +7,7 @@
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Core/MBGameUserSettings.h"
+#include "Core/MBMovementSettings.h"
 #include "Core/MBPlaceholderSettings.h"
 #include "Core/MBPlayerController.h"
 #include "EnhancedInputComponent.h"
@@ -35,9 +36,7 @@ AMBPlayerCharacter::AMBPlayerCharacter()
 	Movement->MinAnalogWalkSpeed = 20.0f;
 	Movement->MaxAcceleration = 1600.0f;
 	Movement->BrakingDecelerationWalking = 1800.0f;
-	Movement->BrakingDecelerationFalling = 1500.0f;
-	Movement->JumpZVelocity = 520.0f;
-	Movement->AirControl = 0.3f;
+	JumpMaxCount = 1;
 
 	CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
 	CameraBoom->SetupAttachment(RootComponent);
@@ -61,6 +60,13 @@ AMBPlayerCharacter::AMBPlayerCharacter()
 void AMBPlayerCharacter::PostInitializeComponents()
 {
 	Super::PostInitializeComponents();
+	const UMBMovementSettings* Settings = GetDefault<UMBMovementSettings>();
+	UCharacterMovementComponent* Movement = GetCharacterMovement();
+	Movement->JumpZVelocity = FMath::Max(0.0f, Settings->JumpZVelocity);
+	Movement->GravityScale = FMath::Max(0.01f, Settings->GravityScale);
+	Movement->AirControl = FMath::Clamp(Settings->AirControl, 0.0f, 1.0f);
+	Movement->BrakingDecelerationFalling = FMath::Max(0.0f, Settings->BrakingDecelerationFalling);
+
 	// Apply after Blueprint defaults are loaded so a BP subclass can tune GaitSpeeds.
 	UpdateGait();
 }
@@ -186,8 +192,8 @@ void AMBPlayerCharacter::ApplyPlaceholderVisualsIfNeeded()
 	}
 
 	const UMBPlaceholderSettings* Placeholders = GetDefault<UMBPlaceholderSettings>();
-	USkeletalMesh* Mesh = Placeholders->PlayerMesh.LoadSynchronous();
-	if (!Mesh)
+	USkeletalMesh* PlaceholderMesh = Placeholders->PlayerMesh.LoadSynchronous();
+	if (!PlaceholderMesh)
 	{
 		UE_LOG(LogMahabharata, Warning,
 			TEXT("No player mesh. Add the Third Person content pack or set Project Settings > Game > Mahabharata Placeholders. Path tried: '%s'"),
@@ -195,7 +201,7 @@ void AMBPlayerCharacter::ApplyPlaceholderVisualsIfNeeded()
 		return;
 	}
 
-	MeshComponent->SetSkeletalMeshAsset(Mesh);
+	MeshComponent->SetSkeletalMeshAsset(PlaceholderMesh);
 
 	if (UClass* AnimClass = Placeholders->PlayerAnimClass.LoadSynchronous())
 	{

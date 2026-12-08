@@ -1,0 +1,1365 @@
+{
+  "file": "quaternius-modular-weapons.zip",
+  "bytes": 3741460,
+  "sha256": "b8a18124c460387a02b9ed3e940229eaa091b540699fad75627d0c0291d33912",
+  "source": "https://quaternius.com/packs/medievalweapons.html",
+  "download_url": "https://opengameart.org/sites/default/files/Medieval%20Weapons%20Pack%20-%20Sept%202018.zip",
+  "license": "CC0-1.0",
+  "inspection": {
+    "expanded_bytes": 24675825,
+    "members": [
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/",
+        "bytes": 0,
+        "data_candidate": false
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/Blends/",
+        "bytes": 0,
+        "data_candidate": false
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/Blends/Arrow.blend",
+        "bytes": 578744,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/Blends/Axe.blend",
+        "bytes": 618260,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/Blends/Axe_Double.blend",
+        "bytes": 651740,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/Blends/Axe_Small.blend",
+        "bytes": 610984,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/Blends/Bow_Evil.blend",
+        "bytes": 556612,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/Blends/Bow_Golden.blend",
+        "bytes": 564204,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/Blends/Bow_Wooden.blend",
+        "bytes": 554916,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/Blends/Bow_Wooden2.blend",
+        "bytes": 552100,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/Blends/Claymore.blend",
+        "bytes": 614500,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/Blends/Dagger.blend",
+        "bytes": 600364,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/Blends/Dagger_2.blend",
+        "bytes": 583236,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/Blends/Hammer_Double.blend",
+        "bytes": 652548,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/Blends/Hammer_Small.blend",
+        "bytes": 633036,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/Blends/Scythe.blend",
+        "bytes": 626020,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/Blends/Shield_Celtic_Golden.blend",
+        "bytes": 598744,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/Blends/Shield_Heater.blend",
+        "bytes": 629444,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/Blends/Shield_Heater_2.blend",
+        "bytes": 600124,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/Blends/Shield_Round.blend",
+        "bytes": 579184,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/Blends/Shield_Round_2.blend",
+        "bytes": 596172,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/Blends/Spear.blend",
+        "bytes": 586504,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/Blends/Sword.blend",
+        "bytes": 606988,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/Blends/Sword_2.blend",
+        "bytes": 609868,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/Blends/Sword_Big.blend",
+        "bytes": 604940,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/Blends/Sword_Golden.blend",
+        "bytes": 630452,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/FBX/",
+        "bytes": 0,
+        "data_candidate": false
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/FBX/Arrow.fbx",
+        "bytes": 21580,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/FBX/Axe.fbx",
+        "bytes": 39164,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/FBX/Axe_Double.fbx",
+        "bytes": 50236,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/FBX/Axe_Small.fbx",
+        "bytes": 36492,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/FBX/Bow_Evil.fbx",
+        "bytes": 28364,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/FBX/Bow_Golden.fbx",
+        "bytes": 28812,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/FBX/Bow_Wooden.fbx",
+        "bytes": 28540,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/FBX/Bow_Wooden2.fbx",
+        "bytes": 27468,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/FBX/Claymore.fbx",
+        "bytes": 34668,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/FBX/Dagger.fbx",
+        "bytes": 32044,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/FBX/Dagger_2.fbx",
+        "bytes": 30076,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/FBX/Hammer_Double.fbx",
+        "bytes": 48604,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/FBX/Hammer_Small.fbx",
+        "bytes": 42668,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/FBX/Scythe.fbx",
+        "bytes": 45452,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/FBX/Shield_Celtic_Golden.fbx",
+        "bytes": 30476,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/FBX/Shield_Heater.fbx",
+        "bytes": 44476,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/FBX/Shield_Heater_2.fbx",
+        "bytes": 37484,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/FBX/Shield_Round.fbx",
+        "bytes": 34092,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/FBX/Shield_Round_2.fbx",
+        "bytes": 38092,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/FBX/Spear.fbx",
+        "bytes": 38556,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/FBX/Sword.fbx",
+        "bytes": 33420,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/FBX/Sword_2.fbx",
+        "bytes": 35612,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/FBX/Sword_Big.fbx",
+        "bytes": 32732,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/FBX/Sword_Golden.fbx",
+        "bytes": 36108,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/",
+        "bytes": 0,
+        "data_candidate": false
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Arrow.mtl",
+        "bytes": 773,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Arrow.obj",
+        "bytes": 8539,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Axe.mtl",
+        "bytes": 776,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Axe.obj",
+        "bytes": 47972,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Axe_Double.mtl",
+        "bytes": 783,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Axe_Double.obj",
+        "bytes": 75670,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Axe_Small.mtl",
+        "bytes": 782,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Axe_Small.obj",
+        "bytes": 41489,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Bow_Evil.mtl",
+        "bytes": 589,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Bow_Evil.obj",
+        "bytes": 34443,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Bow_Golden.mtl",
+        "bytes": 596,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Bow_Golden.obj",
+        "bytes": 35272,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Bow_Wooden.mtl",
+        "bytes": 600,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Bow_Wooden.obj",
+        "bytes": 32612,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Bow_Wooden2.mtl",
+        "bytes": 601,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Bow_Wooden2.obj",
+        "bytes": 29841,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Claymore.mtl",
+        "bytes": 956,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Claymore.obj",
+        "bytes": 41958,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Dagger.mtl",
+        "bytes": 961,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Dagger.obj",
+        "bytes": 29512,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Dagger_2.mtl",
+        "bytes": 958,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Dagger_2.obj",
+        "bytes": 29994,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Hammer_Double.mtl",
+        "bytes": 786,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Hammer_Double.obj",
+        "bytes": 80052,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Hammer_Small.mtl",
+        "bytes": 785,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Hammer_Small.obj",
+        "bytes": 63068,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Scythe.mtl",
+        "bytes": 779,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Scythe.obj",
+        "bytes": 59027,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Shield_Celtic_Golden.mtl",
+        "bytes": 788,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Shield_Celtic_Golden.obj",
+        "bytes": 35305,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Shield_Heater.mtl",
+        "bytes": 786,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Shield_Heater.obj",
+        "bytes": 67219,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Shield_Heater_2.mtl",
+        "bytes": 788,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Shield_Heater_2.obj",
+        "bytes": 47554,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Shield_Round.mtl",
+        "bytes": 785,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Shield_Round.obj",
+        "bytes": 43336,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Shield_Round_2.mtl",
+        "bytes": 965,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Shield_Round_2.obj",
+        "bytes": 49357,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Spear.mtl",
+        "bytes": 778,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Spear.obj",
+        "bytes": 52103,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Sword.mtl",
+        "bytes": 960,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Sword.obj",
+        "bytes": 35628,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Sword_2.mtl",
+        "bytes": 963,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Sword_2.obj",
+        "bytes": 38266,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Sword_Big.mtl",
+        "bytes": 964,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Sword_Big.obj",
+        "bytes": 33832,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Sword_Golden.mtl",
+        "bytes": 965,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/OBJ/Sword_Golden.obj",
+        "bytes": 40218,
+        "data_candidate": true
+      },
+      {
+        "path": "Medieval Weapons Pack - Sept 2018/Preview.png",
+        "bytes": 8309191,
+        "data_candidate": true
+      }
+    ]
+  },
+  "acquired": "2026-12-07",
+  "selected_members": [
+    {
+      "file": "Arrow.mtl",
+      "bytes": 773,
+      "sha256": "cee901eef3fabe40154cc3a13ed3d64181aac886767fb1132382667332c6891f",
+      "inspection": null
+    },
+    {
+      "file": "Arrow.obj",
+      "bytes": 8539,
+      "sha256": "6960c207e3a8e6f2f09cbfd31b7fe990119cd260ef692729c498738a86698bf1",
+      "inspection": {
+        "vertices": 120,
+        "triangles_after_triangulation": 224,
+        "position_min": [
+          -0.137528,
+          -0.08521,
+          -0.042227
+        ],
+        "position_max": [
+          0.136617,
+          0.153064,
+          2.691597
+        ],
+        "uv_coordinates": 0,
+        "materials": [
+          "LightSteel",
+          "LightWood",
+          "Red",
+          "Steel"
+        ],
+        "material_libraries": [
+          "Arrow.mtl"
+        ]
+      }
+    },
+    {
+      "file": "Axe.mtl",
+      "bytes": 776,
+      "sha256": "aa32f5ac1fe1c751b5ec6af77fd8ef297e5c427c82148f8ede3357b5b32451a5",
+      "inspection": null
+    },
+    {
+      "file": "Axe.obj",
+      "bytes": 47972,
+      "sha256": "30c85452b3a6dc70e6c1d60d6792dc2100bbb6bee47a7ae6153dfde6f71b57d1",
+      "inspection": {
+        "vertices": 569,
+        "triangles_after_triangulation": 1130,
+        "position_min": [
+          -0.13672,
+          -1.719901,
+          -0.124145
+        ],
+        "position_max": [
+          1.034093,
+          3.539961,
+          0.124145
+        ],
+        "uv_coordinates": 0,
+        "materials": [
+          "DarkWood",
+          "LightSteel",
+          "LightWood",
+          "Steel"
+        ],
+        "material_libraries": [
+          "Axe.mtl"
+        ]
+      }
+    },
+    {
+      "file": "Axe_Double.mtl",
+      "bytes": 783,
+      "sha256": "b1f610d5c55c8305143d489ebcd4e5284b766800b0d0b15cd0a0efc210247898",
+      "inspection": null
+    },
+    {
+      "file": "Axe_Double.obj",
+      "bytes": 75670,
+      "sha256": "1bc962c64c66a09f7b6f4f07324b40105c0fd1f1b307e1c8462863e058679a3f",
+      "inspection": {
+        "vertices": 956,
+        "triangles_after_triangulation": 1892,
+        "position_min": [
+          -0.423131,
+          -3.176555,
+          -0.130439
+        ],
+        "position_max": [
+          1.639158,
+          3.176555,
+          0.130439
+        ],
+        "uv_coordinates": 0,
+        "materials": [
+          "DarkWood",
+          "LightSteel",
+          "LightWood",
+          "Steel"
+        ],
+        "material_libraries": [
+          "Axe_Double.mtl"
+        ]
+      }
+    },
+    {
+      "file": "Axe_Small.mtl",
+      "bytes": 782,
+      "sha256": "fece08d5e3094c72f4c16e0fbd1d81dba70e0c9b3a48aa388c49489231975b4a",
+      "inspection": null
+    },
+    {
+      "file": "Axe_Small.obj",
+      "bytes": 41489,
+      "sha256": "abd21484db77cba402ede809be0f8da4d66a2a43a6a786d9da34ab5f7c11d270",
+      "inspection": {
+        "vertices": 491,
+        "triangles_after_triangulation": 966,
+        "position_min": [
+          -0.13672,
+          -1.230855,
+          -0.124145
+        ],
+        "position_max": [
+          1.034093,
+          1.725503,
+          0.124145
+        ],
+        "uv_coordinates": 0,
+        "materials": [
+          "DarkWood",
+          "LightSteel",
+          "LightWood",
+          "Steel"
+        ],
+        "material_libraries": [
+          "Axe_Small.mtl"
+        ]
+      }
+    },
+    {
+      "file": "Bow_Evil.mtl",
+      "bytes": 589,
+      "sha256": "b9a132a5269812fd57c90e2a7556a334ba5b4010070e33f48cb6d4c08867a256",
+      "inspection": null
+    },
+    {
+      "file": "Bow_Evil.obj",
+      "bytes": 34443,
+      "sha256": "1b1641336180080c562f34807b9c6b5de2b1b0392e6404aa46d11b8d2dd323b1",
+      "inspection": {
+        "vertices": 392,
+        "triangles_after_triangulation": 772,
+        "position_min": [
+          -0.447992,
+          -2.844571,
+          -0.115391
+        ],
+        "position_max": [
+          1.108241,
+          2.844571,
+          0.115393
+        ],
+        "uv_coordinates": 0,
+        "materials": [
+          "Black",
+          "Red",
+          "White"
+        ],
+        "material_libraries": [
+          "Bow_Evil.mtl"
+        ]
+      }
+    },
+    {
+      "file": "Bow_Golden.mtl",
+      "bytes": 596,
+      "sha256": "103db5cd1cdf915236b34fdb0f014497499fd0da57c3667449b62d7f902f516d",
+      "inspection": null
+    },
+    {
+      "file": "Bow_Golden.obj",
+      "bytes": 35272,
+      "sha256": "f2c5b01a41400f6d26810f93c57c66c550a075e0a819b85c3205dac064399fc1",
+      "inspection": {
+        "vertices": 394,
+        "triangles_after_triangulation": 776,
+        "position_min": [
+          -0.480121,
+          -2.718302,
+          -0.121704
+        ],
+        "position_max": [
+          1.099968,
+          2.718302,
+          0.121706
+        ],
+        "uv_coordinates": 0,
+        "materials": [
+          "Gold",
+          "LightWood",
+          "White"
+        ],
+        "material_libraries": [
+          "Bow_Golden.mtl"
+        ]
+      }
+    },
+    {
+      "file": "Bow_Wooden.mtl",
+      "bytes": 600,
+      "sha256": "545318d522d6ab3f0f4942cd5fc25001fcc9c1a722cef2d04555009721847a54",
+      "inspection": null
+    },
+    {
+      "file": "Bow_Wooden.obj",
+      "bytes": 32612,
+      "sha256": "788c9e72bdd839a86704113de4809a96cfedf09441bb3f98f383a7abfe751e6d",
+      "inspection": {
+        "vertices": 370,
+        "triangles_after_triangulation": 728,
+        "position_min": [
+          -0.384499,
+          -2.718302,
+          -0.121704
+        ],
+        "position_max": [
+          1.083423,
+          2.718302,
+          0.121706
+        ],
+        "uv_coordinates": 0,
+        "materials": [
+          "DarkWood",
+          "LightWood",
+          "White"
+        ],
+        "material_libraries": [
+          "Bow_Wooden.mtl"
+        ]
+      }
+    },
+    {
+      "file": "Bow_Wooden2.mtl",
+      "bytes": 601,
+      "sha256": "71151d9ec8e9d5159a72e70f63ddf4a4a9522ba94de0d35b95b984f25cb4464e",
+      "inspection": null
+    },
+    {
+      "file": "Bow_Wooden2.obj",
+      "bytes": 29841,
+      "sha256": "7b67197c32ff776eaacb1757a6d4ab68cbe3381a44535e7cfceb548a3514b699",
+      "inspection": {
+        "vertices": 338,
+        "triangles_after_triangulation": 664,
+        "position_min": [
+          -0.357613,
+          -2.718302,
+          -0.121704
+        ],
+        "position_max": [
+          1.110309,
+          2.718302,
+          0.121706
+        ],
+        "uv_coordinates": 0,
+        "materials": [
+          "DarkWood",
+          "LightWood",
+          "White"
+        ],
+        "material_libraries": [
+          "Bow_Wooden2.mtl"
+        ]
+      }
+    },
+    {
+      "file": "Claymore.mtl",
+      "bytes": 956,
+      "sha256": "ef11e878ef847919f83cc04d51d0bceb706e257b6890a21c420a0c90fff818ad",
+      "inspection": null
+    },
+    {
+      "file": "Claymore.obj",
+      "bytes": 41958,
+      "sha256": "5c9c86c87a9808c93b3c40d467f1b6026bc808b07c2dbca772c4613a5704fd4d",
+      "inspection": {
+        "vertices": 533,
+        "triangles_after_triangulation": 1033,
+        "position_min": [
+          -0.488973,
+          -0.321694,
+          -0.135642
+        ],
+        "position_max": [
+          0.488973,
+          6.272916,
+          0.135642
+        ],
+        "uv_coordinates": 0,
+        "materials": [
+          "Black",
+          "DarkBrown",
+          "DarkSteel",
+          "LightRed",
+          "Red"
+        ],
+        "material_libraries": [
+          "Claymore.mtl"
+        ]
+      }
+    },
+    {
+      "file": "Dagger.mtl",
+      "bytes": 961,
+      "sha256": "b7d785831b8a0efd843580f03a69f88f55c12be01036e5aff22a278e74d5bfe3",
+      "inspection": null
+    },
+    {
+      "file": "Dagger.obj",
+      "bytes": 29512,
+      "sha256": "1bbced8a10ab0cd801fdaec2d6a73ac1122d46fc3ccfcabecffa8cfcbc882470",
+      "inspection": {
+        "vertices": 365,
+        "triangles_after_triangulation": 726,
+        "position_min": [
+          -0.283471,
+          -0.581349,
+          -0.104141
+        ],
+        "position_max": [
+          0.27451,
+          2.027074,
+          0.104141
+        ],
+        "uv_coordinates": 0,
+        "materials": [
+          "DarkSteel",
+          "DarkWood",
+          "LightSteel",
+          "LightWood",
+          "Steel"
+        ],
+        "material_libraries": [
+          "Dagger.mtl"
+        ]
+      }
+    },
+    {
+      "file": "Dagger_2.mtl",
+      "bytes": 958,
+      "sha256": "91f81cc8e54c0b8c98566b0f7deec2d9fa45889c2681ad0318102d07146f7dee",
+      "inspection": null
+    },
+    {
+      "file": "Dagger_2.obj",
+      "bytes": 29994,
+      "sha256": "87939b47c934f8cc6ec5f0c70b01859c202d1f3a4c7ced49cf822e92070c0a2b",
+      "inspection": {
+        "vertices": 370,
+        "triangles_after_triangulation": 736,
+        "position_min": [
+          -0.322,
+          -0.674764,
+          -0.128183
+        ],
+        "position_max": [
+          0.322,
+          2.430761,
+          0.128183
+        ],
+        "uv_coordinates": 0,
+        "materials": [
+          "DarkWood",
+          "Gold",
+          "LightSteel",
+          "LightWood",
+          "Steel"
+        ],
+        "material_libraries": [
+          "Dagger_2.mtl"
+        ]
+      }
+    },
+    {
+      "file": "Hammer_Double.mtl",
+      "bytes": 786,
+      "sha256": "cc04072c61d2038213e83a4ef923c6bebf3c4c88df81b233a59f9e47b7124b76",
+      "inspection": null
+    },
+    {
+      "file": "Hammer_Double.obj",
+      "bytes": 80052,
+      "sha256": "da05c99fd4ee08a8a20388096adca8299995f22762a0d439eeae962cfe85d806",
+      "inspection": {
+        "vertices": 1005,
+        "triangles_after_triangulation": 1918,
+        "position_min": [
+          -1.088095,
+          -1.777273,
+          -0.402435
+        ],
+        "position_max": [
+          1.128996,
+          3.193692,
+          0.403272
+        ],
+        "uv_coordinates": 0,
+        "materials": [
+          "DarkWood",
+          "LightSteel",
+          "LightWood",
+          "Steel"
+        ],
+        "material_libraries": [
+          "Hammer_Double.mtl"
+        ]
+      }
+    },
+    {
+      "file": "Hammer_Small.mtl",
+      "bytes": 785,
+      "sha256": "abc14d2fe50249e12ae4bdb85e0766ec661f9754d49f1bc1ca672e481d3ccd20",
+      "inspection": null
+    },
+    {
+      "file": "Hammer_Small.obj",
+      "bytes": 63068,
+      "sha256": "712a18108823221851cad428eed84c6d2fab812605356527a092ac9369dc300a",
+      "inspection": {
+        "vertices": 765,
+        "triangles_after_triangulation": 1474,
+        "position_min": [
+          -0.378088,
+          -1.179391,
+          -0.402435
+        ],
+        "position_max": [
+          1.108546,
+          3.150333,
+          0.403273
+        ],
+        "uv_coordinates": 0,
+        "materials": [
+          "DarkWood",
+          "LightSteel",
+          "LightWood",
+          "Steel"
+        ],
+        "material_libraries": [
+          "Hammer_Small.mtl"
+        ]
+      }
+    },
+    {
+      "file": "Scythe.mtl",
+      "bytes": 779,
+      "sha256": "5ac9f191eb2935916815f173fe456d0e86b28446e2bf49526716769f967d6465",
+      "inspection": null
+    },
+    {
+      "file": "Scythe.obj",
+      "bytes": 59027,
+      "sha256": "1907507b31384cc1ed2b90c9e32c09bf9c3d3e0752d44130aa4567e6636f62b2",
+      "inspection": {
+        "vertices": 667,
+        "triangles_after_triangulation": 1310,
+        "position_min": [
+          -0.563437,
+          -2.215465,
+          -0.13853
+        ],
+        "position_max": [
+          2.465296,
+          3.366398,
+          0.13853
+        ],
+        "uv_coordinates": 0,
+        "materials": [
+          "DarkWood",
+          "LightSteel",
+          "LightWood",
+          "Steel"
+        ],
+        "material_libraries": [
+          "Scythe.mtl"
+        ]
+      }
+    },
+    {
+      "file": "Shield_Celtic_Golden.mtl",
+      "bytes": 788,
+      "sha256": "6c283188db76c2b4422151e1006b41f94d87a9ab0876b1acead4c73e9d9ec1cb",
+      "inspection": null
+    },
+    {
+      "file": "Shield_Celtic_Golden.obj",
+      "bytes": 35305,
+      "sha256": "8d1c7e9e93ef7feb2289fe26d217dd3a9a04ebb11b56d110ac2fc88c1a84c3d5",
+      "inspection": {
+        "vertices": 433,
+        "triangles_after_triangulation": 832,
+        "position_min": [
+          -1.04928,
+          -2.267177,
+          -0.706369
+        ],
+        "position_max": [
+          1.04928,
+          2.013,
+          0.706369
+        ],
+        "uv_coordinates": 0,
+        "materials": [
+          "Gold",
+          "Green",
+          "LightBlue",
+          "LightGold"
+        ],
+        "material_libraries": [
+          "Shield_Celtic_Golden.mtl"
+        ]
+      }
+    },
+    {
+      "file": "Shield_Heater.mtl",
+      "bytes": 786,
+      "sha256": "4dda84d24f82081436107a3cfee73f79504d604539c4558abb35faae0b865404",
+      "inspection": null
+    },
+    {
+      "file": "Shield_Heater.obj",
+      "bytes": 67219,
+      "sha256": "15e442b6daccb2b8519a8a243240928c2e49f133505a1e4ccbd02e16c31513f9",
+      "inspection": {
+        "vertices": 1070,
+        "triangles_after_triangulation": 1968,
+        "position_min": [
+          -1.002508,
+          -1.302494,
+          -0.293712
+        ],
+        "position_max": [
+          1.002508,
+          1.261231,
+          0.303331
+        ],
+        "uv_coordinates": 0,
+        "materials": [
+          "DarkWood",
+          "LightSteel",
+          "LightWood",
+          "Steel"
+        ],
+        "material_libraries": [
+          "Shield_Heater.mtl"
+        ]
+      }
+    },
+    {
+      "file": "Shield_Heater_2.mtl",
+      "bytes": 788,
+      "sha256": "251b2125d713bee8576d0a267382282041a5b3c19b4b7bda35c923f3882ef7e2",
+      "inspection": null
+    },
+    {
+      "file": "Shield_Heater_2.obj",
+      "bytes": 47554,
+      "sha256": "5aadb5de55dcbbe89fe045780f12d585ee4b3965b91d5668c328bca12bb22a8c",
+      "inspection": {
+        "vertices": 700,
+        "triangles_after_triangulation": 1292,
+        "position_min": [
+          -1.002508,
+          -1.499769,
+          -0.150709
+        ],
+        "position_max": [
+          1.002508,
+          1.063956,
+          0.44795
+        ],
+        "uv_coordinates": 0,
+        "materials": [
+          "DarkWood",
+          "LightSteel",
+          "LightWood",
+          "Steel"
+        ],
+        "material_libraries": [
+          "Shield_Heater_2.mtl"
+        ]
+      }
+    },
+    {
+      "file": "Shield_Round.mtl",
+      "bytes": 785,
+      "sha256": "fb80906ca24e17fca64e2d051839d4216bcb86a843661f04bc229eb91aedbf4e",
+      "inspection": null
+    },
+    {
+      "file": "Shield_Round.obj",
+      "bytes": 43336,
+      "sha256": "dfac2f9b2b160a99cb6cd24f68aabc82b957cb88e9a49e43b6dbd6366faf8472",
+      "inspection": {
+        "vertices": 560,
+        "triangles_after_triangulation": 1056,
+        "position_min": [
+          -1.0,
+          -1.0,
+          -0.37244
+        ],
+        "position_max": [
+          1.0,
+          1.0,
+          0.231237
+        ],
+        "uv_coordinates": 0,
+        "materials": [
+          "DarkWood",
+          "LightSteel",
+          "LightWood",
+          "Steel"
+        ],
+        "material_libraries": [
+          "Shield_Round.mtl"
+        ]
+      }
+    },
+    {
+      "file": "Shield_Round_2.mtl",
+      "bytes": 965,
+      "sha256": "feaf168f6bd8fc84b9c6a69e4bef3c0caca5c0465f3b0cc1422368036725ef43",
+      "inspection": null
+    },
+    {
+      "file": "Shield_Round_2.obj",
+      "bytes": 49357,
+      "sha256": "2312372789caf017ff23f3ba419446e194751fe18f90c35f405eb24298636252",
+      "inspection": {
+        "vertices": 636,
+        "triangles_after_triangulation": 1204,
+        "position_min": [
+          -1.0,
+          -1.0,
+          -0.37244
+        ],
+        "position_max": [
+          1.0,
+          1.0,
+          0.231237
+        ],
+        "uv_coordinates": 0,
+        "materials": [
+          "DarkWood",
+          "LightSteel",
+          "LightWood",
+          "Steel",
+          "White"
+        ],
+        "material_libraries": [
+          "Shield_Round_2.mtl"
+        ]
+      }
+    },
+    {
+      "file": "Spear.mtl",
+      "bytes": 778,
+      "sha256": "10f03891a467b9d560bd0de0efc0c78ba6db83e71bdd56e9a278b2a1e79523d0",
+      "inspection": null
+    },
+    {
+      "file": "Spear.obj",
+      "bytes": 52103,
+      "sha256": "83050a0fca3ad32e5d279f59435ce5f83e3e53697309d59aa0e28ad51ed8d3f4",
+      "inspection": {
+        "vertices": 611,
+        "triangles_after_triangulation": 1202,
+        "position_min": [
+          -0.219519,
+          -2.155195,
+          -0.162442
+        ],
+        "position_max": [
+          0.310596,
+          7.561881,
+          0.162442
+        ],
+        "uv_coordinates": 0,
+        "materials": [
+          "DarkWood",
+          "LightSteel",
+          "LightWood",
+          "Steel"
+        ],
+        "material_libraries": [
+          "Spear.mtl"
+        ]
+      }
+    },
+    {
+      "file": "Sword.mtl",
+      "bytes": 960,
+      "sha256": "85ce3fdeb7fa7986021ce67a1854d96028826aa6a02767f8484341b46ae74a7b",
+      "inspection": null
+    },
+    {
+      "file": "Sword.obj",
+      "bytes": 35628,
+      "sha256": "c5f220e6a9789cb9817f42244aba39d1cbc00c12ac0ccdaf76020a8e28099de1",
+      "inspection": {
+        "vertices": 438,
+        "triangles_after_triangulation": 872,
+        "position_min": [
+          -0.571198,
+          -0.818768,
+          -0.130572
+        ],
+        "position_max": [
+          0.571198,
+          4.634007,
+          0.130572
+        ],
+        "uv_coordinates": 0,
+        "materials": [
+          "DarkSteel",
+          "DarkWood",
+          "LightSteel",
+          "LightWood",
+          "Steel"
+        ],
+        "material_libraries": [
+          "Sword.mtl"
+        ]
+      }
+    },
+    {
+      "file": "Sword_2.mtl",
+      "bytes": 963,
+      "sha256": "a0fcffc108e684693695def3546b2f6593921a47f4d04917e34c603e21318a3d",
+      "inspection": null
+    },
+    {
+      "file": "Sword_2.obj",
+      "bytes": 38266,
+      "sha256": "d3e10256a3a5541e80bab94f61cb05588ae5318360989247201c1f6ae640f6e4",
+      "inspection": {
+        "vertices": 473,
+        "triangles_after_triangulation": 942,
+        "position_min": [
+          -0.608452,
+          -0.840533,
+          -0.155211
+        ],
+        "position_max": [
+          0.609145,
+          4.520053,
+          0.155211
+        ],
+        "uv_coordinates": 0,
+        "materials": [
+          "DarkSteel",
+          "DarkWood",
+          "LightSteel",
+          "LightWood",
+          "Steel"
+        ],
+        "material_libraries": [
+          "Sword_2.mtl"
+        ]
+      }
+    },
+    {
+      "file": "Sword_Big.mtl",
+      "bytes": 964,
+      "sha256": "2f50be137b21d52b1fdbbfa53cb9e0a1c91ad6ce65bec34779793bef458e4f64",
+      "inspection": null
+    },
+    {
+      "file": "Sword_Big.obj",
+      "bytes": 33832,
+      "sha256": "c9bb4c82e6e2c210e8ee94a253195909a927f4269ffb822f1b04a46460413523",
+      "inspection": {
+        "vertices": 417,
+        "triangles_after_triangulation": 830,
+        "position_min": [
+          -0.510227,
+          -0.354648,
+          -0.119291
+        ],
+        "position_max": [
+          0.510227,
+          6.088071,
+          0.119291
+        ],
+        "uv_coordinates": 0,
+        "materials": [
+          "DarkSteel",
+          "DarkWood",
+          "LightSteel",
+          "LightWood",
+          "Steel"
+        ],
+        "material_libraries": [
+          "Sword_Big.mtl"
+        ]
+      }
+    },
+    {
+      "file": "Sword_Golden.mtl",
+      "bytes": 965,
+      "sha256": "90f24eeff4ec14c458dfa6b303dd6377e16c1e19c8a5c419f21b6703532f9e46",
+      "inspection": null
+    },
+    {
+      "file": "Sword_Golden.obj",
+      "bytes": 40218,
+      "sha256": "bd8fb1b63c0ef0290cecbdf78a5b3a5c6b47cfcf6859a0daa5a12c2b47e1f477",
+      "inspection": {
+        "vertices": 505,
+        "triangles_after_triangulation": 1006,
+        "position_min": [
+          -0.607357,
+          -0.620152,
+          -0.119291
+        ],
+        "position_max": [
+          0.607357,
+          5.346097,
+          0.119291
+        ],
+        "uv_coordinates": 0,
+        "materials": [
+          "DarkSteel",
+          "DarkWood",
+          "Gold",
+          "LightGold",
+          "LightWood"
+        ],
+        "material_libraries": [
+          "Sword_Golden.mtl"
+        ]
+      }
+    }
+  ]
+}

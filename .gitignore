@@ -5,6 +5,7 @@ Saved/
 DerivedDataCache/
 Plugins/*/Binaries/
 Plugins/*/Intermediate/
+/Build/*/FileOpenOrder/
 
 # IDE / solution files (regenerate with "Generate Visual Studio project files")
 .vs/
@@ -25,6 +26,11 @@ Packaged/
 
 # Raw art sources stay OFF Git (Docs/DECISIONS.md D-009). Keep them on an external drive.
 RawSources/
+/ExternalAssets/Downloads/
+/ExternalAssets/Raw/
+/ExternalAssets/Processed/
+/ExternalAssets/Approved/
+/ExternalAssets/Rejected/
 *.blend1
 *.blend2
 

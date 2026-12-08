@@ -8,6 +8,7 @@
 - Use the installed router and relevant skills in .agents/skills. Keep skills-lock.json intact during milestone validation.
 - Keep development files, temporary build files, caches, reports, and staged builds on D: wherever supported. Prefer Saved/Validation/MilestoneA for logs and reports, and Packaged/MilestoneA for the build archive. Configure cache paths per machine or process.
 - Obtain approval before installing large software packages. Keep generated files and raw art sources out of version control according to .gitignore and Docs/DECISIONS.md. If Git metadata is missing, establish the intended repository history before creating a new baseline.
+- Follow Docs/ASSET_PIPELINE.md for external files. Keep acquisitions free, selected downloads within 250 MiB, and total asset working storage within 1 GiB. Retain licence and inspection records before importing.
 
 ## Milestone A validation
 

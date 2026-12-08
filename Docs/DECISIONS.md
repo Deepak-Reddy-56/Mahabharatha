@@ -16,7 +16,7 @@ Input Actions and the Mapping Context are created at runtime from `UMBInputSetti
 CombatAI is all-rights-reserved. We do not open its source files. Our attack-token / encounter director is designed from general published game-AI concepts and documented in `ARCHITECTURE.md` before coding.
 
 ### D-005 — 2026-11-28 — Proposed — Nanite for static rocks and ruins, classic LODs for everything else
-Boulder 01 is 124K tris. Nanite handles it on an RTX 4050, but Nanite plus Virtual Shadow Maps has its own frame cost. Plan: enable Nanite on large static environment meshes; profile in Milestone E; fall back to decimated LODs if the GPU frame time exceeds budget.
+The inspected Boulder 01 glTF has 66,122 triangles. Compare Nanite plus Virtual Shadow Maps against conventional LODs on the RTX 4050 using a representative scene in Milestone E. Choose the approach using GPU frame time, VRAM and visual quality.
 
 ### D-006 — 2026-11-28 — **Proposed — FOUNDER DECISION NEEDED** — AI-generated third-party assets
 Packs A1 and (probably) A2 are AI-generated. Using them means a public AI-content disclosure on Steam, and some publishers and players react negatively. Options: (a) allow, disclose; (b) allow only for greybox/internal builds, replace before the public demo; (c) disallow. **Recommended: (b).**
@@ -36,3 +36,6 @@ Target locking needs enemies to target. It ships with the first functional enemy
 ### D-011 — 2026-11-29 — Accepted — Third-party agent skills used as reference only
 `gamedev-skills/awesome-gamedev-agent-skills` (Apache-2.0, commit c6ca6c4, last updated 2026-11-12) was reviewed: unreal-cpp-gameplay, unreal-enhanced-input, unreal-packaging, camera-systems. All markdown, no scripts. Used to check the Milestone A code and add build/test steps. No code was copied into the project.
 Changes it led to: input context now also registered from `ReceivedPlayer()` (robust when a controller spawns mid-game); command-line build, UAT packaging, DataValidation and smoke-run steps in BUILD_GUIDE/TEST_PLAN; UE 5.8 toolchain minimums.
+
+### D-012 — 2026-12-07 — Accepted — Local staging for third-party assets
+Use the workspace's ignored asset working directories and track provenance in `ExternalAssets/LicenseRecords`. See [Asset Pipeline](ASSET_PIPELINE.md) for storage limits and promotion steps. Third-party gameplay code stays outside Milestone A. See [Reuse Strategy](REUSE_STRATEGY.md) for candidates.
