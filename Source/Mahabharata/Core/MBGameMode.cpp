@@ -7,6 +7,8 @@
 #include "Combat/MBTrainingDummy.h"
 #include "UI/MBCombatHUD.h"
 #include "Engine/World.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
 
 AMBGameMode::AMBGameMode()
 {
