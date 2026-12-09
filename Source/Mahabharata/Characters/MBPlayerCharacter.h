@@ -101,6 +101,11 @@ private:
 	void HandleBlockStarted();
 	void HandleBlockEnded();
 	void HandleDodge();
+	void HandleJump();
+	void HandleMoveEnded();
+	FVector GetRequestedMoveDirection() const;
+	FVector2D CurrentMoveInput = FVector2D::ZeroVector;
+	bool bDodgeRequested = false;
 	void HandleMove(const FInputActionValue& Value);
 	void HandleLook(const FInputActionValue& Value);
 	void HandleSprintStarted();
