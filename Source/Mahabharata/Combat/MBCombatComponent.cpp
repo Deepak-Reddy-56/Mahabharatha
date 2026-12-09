@@ -183,10 +183,22 @@ void UMBCombatComponent::SetBlocking(bool bHeld)
         SetFeedback(TEXT("Guard animation not configured"));
         return;
     }
+    // The current full-body guard montage has planted feet. Do not translate it.
+    if (ACharacter* GuardingCharacter = Cast<ACharacter>(GetOwner()))
+    {
+        GuardingCharacter->ConsumeMovementInputVector();
+        GuardingCharacter->GetCharacterMovement()->StopMovementImmediately();
+    }
     Enter(EMBCombatState::Blocking);
 }
 
 bool UMBCombatComponent::Dodge()
+{
+    // Non-input callers retain the neutral, facing-direction dodge.
+    return DodgeInDirection(FVector::ZeroVector);
+}
+
+bool UMBCombatComponent::DodgeInDirection(const FVector& WorldDirection)
 {
     if (!Vitals || Vitals->IsDead() || (State != EMBCombatState::Idle && State != EMBCombatState::Blocking)) return false;
     ACharacter* Character = Cast<ACharacter>(GetOwner());
@@ -209,8 +221,10 @@ bool UMBCombatComponent::Dodge()
         return false;
     }
     if (!Vitals->SpendStamina(S->DodgeCost)) { CancelAction(); return false; }
-    DodgeDirection = Character->GetLastMovementInputVector().GetSafeNormal2D();
+    DodgeDirection = WorldDirection.GetSafeNormal2D();
     if (DodgeDirection.IsNearlyZero()) DodgeDirection = Character->GetActorForwardVector();
+    Character->ConsumeMovementInputVector();
+    Character->GetCharacterMovement()->StopMovementImmediately();
     Character->SetActorRotation(DodgeDirection.Rotation());
     // Clear locomotion momentum before the roll. CharacterMovement owns all displacement and collision.
     Character->GetCharacterMovement()->Velocity = PlayingMontage ? FVector::ZeroVector : DodgeDirection * S->DodgeSpeed;
