@@ -177,10 +177,98 @@ def run(world, pawn):
            rise_cm=apex - from_position.z, travel_cm=movement_travel)
 
 
+    # Founder regression: full-body guard is a planted stance, not a sliding walk.
+    # Use a clear part of the courtyard and keep the dummy away from the test.
+    move = pawn.character_movement
+    pc = pawn.get_controller()
+    place(dummy, 1000)
+    place(blocker, 1200)
+
+    def reset_position():
+        pawn.set_actor_location(origin, False, True)
+        pawn.set_actor_rotation(u.Rotator(yaw=0), False)
+        pc.set_control_rotation(u.Rotator(yaw=90))
+        move.stop_movement_immediately()
+
+    reset_position()
+    yield from frames(120)
+    key('RightMouseButton', True)
+    yield from frames(12)
+    guard_start = pawn.get_actor_location()
+    key('W', True)
+    key('LeftShift', True)
+    key('SpaceBar', True)
+    yield from frames(3)
+    key('SpaceBar', False)
+    yield from frames(30)
+    guard_travel = distance(guard_start, pawn.get_actor_location())
+    still_guarding = montage_name() == 'AM_Block' and 'BLOCKING' in str(combat.get_state())
+    key('LeftShift', False)
+    key('RightMouseButton', False)
+    yield from frames(24)
+    released_travel = distance(guard_start, pawn.get_actor_location())
+    key('W', False)
+    yield from frames(12)
+    verify('guard planted and movement resumes', still_guarding and guard_travel < 2
+           and released_travel > 30 and montage_name() is None,
+           guard_travel_cm=guard_travel, released_travel_cm=released_travel)
+
+    # Camera yaw 90 degrees: W is world +Y and D is world -X.
+    # Inject movement and dodge in the same frame to cover input dispatch order.
+    for label, keys, expected in (
+        ('forward', ('W',), u.Vector(0, 1, 0)),
+        ('backward', ('S',), u.Vector(0, -1, 0)),
+        ('left', ('A',), u.Vector(1, 0, 0)),
+        ('right', ('D',), u.Vector(-1, 0, 0)),
+        ('diagonal', ('W', 'D'), u.Vector(-0.70710678, 0.70710678, 0)),
+        ('neutral', (), u.Vector(1, 0, 0)),
+    ):
+        yield from frames(125)
+        reset_position()
+        yield from frames(5)
+        start = pawn.get_actor_location()
+        for name in keys:
+            key(name, True)
+        key('LeftAlt', True)
+        yield from frames(2)
+        key('LeftAlt', False)
+        for name in keys:
+            key(name, False)
+        saw_roll = False
+        for _ in range(64):
+            saw_roll |= montage_name() == 'AM_Dodge' and 'DODGING' in str(combat.get_state())
+            yield
+        delta = pawn.get_actor_location() - start
+        planar = (delta.x ** 2 + delta.y ** 2) ** 0.5
+        alignment = (delta.x * expected.x + delta.y * expected.y) / max(planar, 0.001)
+        verify('camera relative dodge ' + label, saw_roll and 50 < planar < 180
+               and alignment > 0.94 and pawn.get_velocity().length() < 1,
+               travel_cm=planar, direction_dot=alignment, dx=delta.x, dy=delta.y)
+
+    # A held movement key is also retained when the guard suppresses locomotion.
+    yield from frames(125)
+    reset_position()
+    yield from frames(5)
+    key('RightMouseButton', True)
+    key('A', True)
+    yield from frames(15)
+    start = pawn.get_actor_location()
+    key('LeftAlt', True)
+    yield from frames(2)
+    key('LeftAlt', False)
+    key('A', False)
+    key('RightMouseButton', False)
+    yield from frames(64)
+    delta = pawn.get_actor_location() - start
+    planar = (delta.x ** 2 + delta.y ** 2) ** 0.5
+    verify('directional dodge from guard', 50 < planar < 180 and delta.x / max(planar, 0.001) > 0.94,
+           travel_cm=planar, dx=delta.x, dy=delta.y)
+
+
 def tick(_delta):
     global probe
     try:
-        assert time.monotonic() - started < 90, 'PIE probe timed out'
+        assert time.monotonic() - started < 180, 'PIE probe timed out'
         world = editor.get_game_world()
         pawn = u.GameplayStatics.get_player_pawn(world, 0) if world else None
         if not pawn:
