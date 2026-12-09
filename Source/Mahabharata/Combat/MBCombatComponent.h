@@ -23,6 +23,7 @@ public:
     UFUNCTION(BlueprintCallable, Category="Combat") bool Attack(bool bHeavyAttack);
     UFUNCTION(BlueprintCallable, Category="Combat") void SetBlocking(bool bHeld);
     UFUNCTION(BlueprintCallable, Category="Combat") bool Dodge();
+    bool DodgeInDirection(const FVector& WorldDirection);
     UFUNCTION(BlueprintPure, Category="Combat") bool HasPaidAttack() const { return bAttackPaid; }
     UFUNCTION(BlueprintPure, Category="Combat") FText GetActionFeedback() const { return ActionFeedback; }
     void OpenHitWindow(const UAnimMontage* Montage);
