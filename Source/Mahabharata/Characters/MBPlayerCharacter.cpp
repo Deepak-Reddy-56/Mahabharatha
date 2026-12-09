@@ -91,6 +91,12 @@ void AMBPlayerCharacter::BeginPlay()
 void AMBPlayerCharacter::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+	// Resolve after Enhanced Input dispatches all actions, including same-frame WASD + Alt.
+	if (bDodgeRequested)
+	{
+		bDodgeRequested = false;
+		Combat->DodgeInDirection(GetRequestedMoveDirection());
+	}
 	UpdateLandingFeedback(DeltaSeconds);
 	UpdateMeshVisibilityForCamera();
 }
@@ -141,8 +147,10 @@ void AMBPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
 	const FMBInputActions& Actions = PlayerController->GetInputActions();
 
 	EnhancedInput->BindAction(Actions.Move, ETriggerEvent::Triggered, this, &ThisClass::HandleMove);
+	EnhancedInput->BindAction(Actions.Move, ETriggerEvent::Completed, this, &ThisClass::HandleMoveEnded);
+	EnhancedInput->BindAction(Actions.Move, ETriggerEvent::Canceled, this, &ThisClass::HandleMoveEnded);
 	EnhancedInput->BindAction(Actions.Look, ETriggerEvent::Triggered, this, &ThisClass::HandleLook);
-	EnhancedInput->BindAction(Actions.Jump, ETriggerEvent::Started, this, &ACharacter::Jump);
+	EnhancedInput->BindAction(Actions.Jump, ETriggerEvent::Started, this, &ThisClass::HandleJump);
 	EnhancedInput->BindAction(Actions.Jump, ETriggerEvent::Completed, this, &ACharacter::StopJumping);
 	EnhancedInput->BindAction(Actions.Sprint, ETriggerEvent::Started, this, &ThisClass::HandleSprintStarted);
 	EnhancedInput->BindAction(Actions.Sprint, ETriggerEvent::Completed, this, &ThisClass::HandleSprintCompleted);
@@ -160,16 +168,39 @@ void AMBPlayerCharacter::HandleLightAttack() { Combat->Attack(false); }
 void AMBPlayerCharacter::HandleHeavyAttack() { Combat->Attack(true); }
 void AMBPlayerCharacter::HandleBlockStarted() { Combat->SetBlocking(true); }
 void AMBPlayerCharacter::HandleBlockEnded() { Combat->SetBlocking(false); }
-void AMBPlayerCharacter::HandleDodge() { Combat->Dodge(); }
+void AMBPlayerCharacter::HandleDodge() { bDodgeRequested = true; }
+
+void AMBPlayerCharacter::HandleJump()
+{
+	const EMBCombatState State = Combat->GetState();
+	if (!Vitals->IsDead() && State != EMBCombatState::Blocking && State != EMBCombatState::Dodging)
+		Jump();
+}
+
+void AMBPlayerCharacter::HandleMoveEnded()
+{
+	CurrentMoveInput = FVector2D::ZeroVector;
+}
+
+FVector AMBPlayerCharacter::GetRequestedMoveDirection() const
+{
+	if (!Controller) return FVector::ZeroVector;
+	const FRotationMatrix YawMatrix(FRotator(0.0f, Controller->GetControlRotation().Yaw, 0.0f));
+	return (YawMatrix.GetUnitAxis(EAxis::X) * CurrentMoveInput.Y +
+		YawMatrix.GetUnitAxis(EAxis::Y) * CurrentMoveInput.X).GetSafeNormal2D();
+}
 
 void AMBPlayerCharacter::HandleMove(const FInputActionValue& Value)
 {
-	if (!Controller || Vitals->IsDead() || Combat->GetState() == EMBCombatState::Dodging)
+	// Cache live intent even when guard/roll suppresses locomotion.
+	CurrentMoveInput = Value.Get<FVector2D>();
+	const EMBCombatState State = Combat->GetState();
+	if (!Controller || Vitals->IsDead() || State == EMBCombatState::Dodging || State == EMBCombatState::Blocking)
 	{
 		return;
 	}
 
-	const FVector2D Input = Value.Get<FVector2D>();
+	const FVector2D Input = CurrentMoveInput;
 	const FRotator YawRotation(0.0f, Controller->GetControlRotation().Yaw, 0.0f);
 	const FRotationMatrix YawMatrix(YawRotation);
 
